@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "updated_at": "2026-11-24T18:36:00+09:00",
+  "updated_at": "2026-12-12T18:46:48+09:00",
   "models": [
     {
       "id": "openai-gpt-6-1-sol-max",
@@ -1217,6 +1217,30 @@
       "free_access": false,
       "local_available": true,
       "general_access_available": true,
+      "context_window_tokens": 1000000
+    },
+    {
+      "id": "openai-gpt-6-3-astra-max",
+      "name": "GPT-6.3 Astra",
+      "variant": "max",
+      "provider": "OpenAI",
+      "released_at": "2026-12-11",
+      "status": "active",
+      "free_access": false,
+      "local_available": false,
+      "general_access_available": true,
+      "context_window_tokens": 1050000
+    },
+    {
+      "id": "meta-muse-ember-1-1-max",
+      "name": "Muse Ember 1.1",
+      "variant": "max",
+      "provider": "Meta",
+      "released_at": "2026-12-08",
+      "status": "active",
+      "free_access": false,
+      "local_available": false,
+      "general_access_available": false,
       "context_window_tokens": 1000000
     }
   ]

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-24T18:36:00+09:00",
+  "updated_at": "2026-12-12T18:46:48+09:00",
   "standard_cost_rule": {
     "version": "0.2",
     "currency": "USD",
@@ -746,7 +746,7 @@
       "output_usd_per_million_tokens": 10,
       "cached_input_usd_per_million_tokens": null,
       "free_tier": false,
-      "active": true,
+      "active": false,
       "effective_from": "2026-09-30",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
     },
@@ -757,7 +757,7 @@
       "output_usd_per_million_tokens": 10,
       "cached_input_usd_per_million_tokens": null,
       "free_tier": false,
-      "active": true,
+      "active": false,
       "effective_from": "2026-10-28",
       "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
     },
@@ -950,6 +950,40 @@
       "price_note_ja": "標準（ピーク時間帯）単価を採用。オフピーク時間帯は半額（$0.15 / $0.60）。",
       "price_note_en": "Uses standard (peak) API pricing. Off-peak hours are 50% off ($0.15 / $0.60).",
       "source_url": "https://api-docs.deepseek.com/quick_start/pricing/"
+    },
+    {
+      "model_id": "openai-gpt-6-3-astra-max",
+      "provider": "OpenAI API",
+      "input_usd_per_million_tokens": 8,
+      "output_usd_per_million_tokens": 40,
+      "cached_input_usd_per_million_tokens": 0.4,
+      "free_tier": false,
+      "active": true,
+      "effective_from": "2026-12-11",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "note": "Standard rate; above 272,000 input tokens, input $16 and output $60 per 1M apply to the entire request."
+    },
+    {
+      "model_id": "google-gemini-4-argon-high",
+      "provider": "Gemini Developer API",
+      "input_usd_per_million_tokens": 4,
+      "output_usd_per_million_tokens": 20,
+      "cached_input_usd_per_million_tokens": null,
+      "free_tier": false,
+      "active": true,
+      "effective_from": "2026-12-01",
+      "source_url": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    {
+      "model_id": "google-gemini-4-carbon-high",
+      "provider": "Gemini Developer API",
+      "input_usd_per_million_tokens": 4,
+      "output_usd_per_million_tokens": 20,
+      "cached_input_usd_per_million_tokens": null,
+      "free_tier": false,
+      "active": true,
+      "effective_from": "2026-12-01",
+      "source_url": "https://blog.google/intl/ja-jp/company-news/technology/gemini-4-carbon/"
     }
   ]
 }

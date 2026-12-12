@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-24T18:36:00+09:00",
+  "updated_at": "2026-12-12T18:46:48+09:00",
   "entries": [
     {
       "id": "registration-anthropic-claude-sonnet-5-5-max-1",
@@ -1011,6 +1011,66 @@
       "change_en": "Registered DeepSeek V4.1 Flash 1017 max (AA v5.0.1: 33 / power 1,166 / pricing $0.30/$1.20)",
       "reason_ja": "既存登録は2026-09-10版のv4.3.2換算のみだったため、AA v5.0.1実測がある2026-10-17更新版を独立エントリとして追加。",
       "reason_en": "Added the October 17, 2026 update with direct AA v5.0.1 measurement as a distinct entry while preserving the earlier September record."
+    },
+    {
+      "id": "method-aa-v502-20261212",
+      "updated_at": "2026-12-12T18:46:48+09:00",
+      "target_id": "amp-scale-v1",
+      "target_ja": "計算方法",
+      "target_en": "Calculation method",
+      "type": "method",
+      "change_ja": "AA v5.0.2の暫定接続を追加。既存基準・過去評価は不変。",
+      "change_en": "Added a provisional v5.0.2 bridge; fixed anchor and past evaluations unchanged.",
+      "reason_ja": "同一profileの8ペア（整数表示）を照合し7一致・最大差1点。推定値を~表示。採点変更のため同一版として扱わない。",
+      "reason_en": "Eight matched rounded scores: seven identical, maximum difference one point. Estimates carry ~; revised grading is not treated as identical to the old version."
+    },
+    {
+      "id": "registration-openai-gpt-6-3-astra-max-20261212",
+      "updated_at": "2026-12-12T18:46:48+09:00",
+      "target_id": "openai-gpt-6-3-astra-max",
+      "target_ja": "GPT-6.3 Astra max",
+      "target_en": "GPT-6.3 Astra max",
+      "type": "registration",
+      "change_ja": "GPT-6.3 Astra maxを追加（AA v5.0.2: 64、標準API $8/$40）。",
+      "change_en": "Registered GPT-6.3 Astra max (AA v5.0.2: 64, standard API $8/$40).",
+      "reason_ja": "12月11日公開とAAのmax実測・公式標準価格を確認。",
+      "reason_en": "December 11 release, AA max result and official standard pricing confirmed."
+    },
+    {
+      "id": "registration-meta-muse-ember-1-1-max-20261212",
+      "updated_at": "2026-12-12T18:46:48+09:00",
+      "target_id": "meta-muse-ember-1-1-max",
+      "target_ja": "Muse Ember 1.1 max",
+      "target_en": "Muse Ember 1.1 max",
+      "type": "registration",
+      "change_ja": "Muse Ember 1.1 maxを追加（AA v5.0.2: 41）。",
+      "change_en": "Registered Muse Ember 1.1 max (AA v5.0.2: 41).",
+      "reason_ja": "12月8日公開とAA実測を確認。CLI/APIのみ確認済み。無料キャンペーン中のため標準コストは未登録。終了後予定価格$0.07/$0.35は発効確認後に反映する。",
+      "reason_en": "December 8 release and AA result confirmed; CLI/API access verified. No comparable current paid standard cost during the free promotion; $0.07/$0.35 scheduled after promotion, pending effective-date verification."
+    },
+    {
+      "id": "price-google-gemini-4-argon-high-20261212",
+      "updated_at": "2026-12-12T18:46:48+09:00",
+      "target_id": "google-gemini-4-argon-high",
+      "target_ja": "Gemini 4 Argon",
+      "target_en": "Gemini 4 Argon",
+      "type": "price",
+      "change_ja": "標準API価格 $2/$10 → $4/$20",
+      "change_en": "Standard API pricing $2/$10 → $4/$20",
+      "reason_ja": "11月30日で導入特価が終了。12月1日から通常価格が発効。API価格と契約内利用枠は別。",
+      "reason_en": "Introductory pricing ended November 30; standard rates effective December 1. API prices are distinct from subscription quota."
+    },
+    {
+      "id": "price-google-gemini-4-carbon-high-20261212",
+      "updated_at": "2026-12-12T18:46:48+09:00",
+      "target_id": "google-gemini-4-carbon-high",
+      "target_ja": "Gemini 4 Carbon",
+      "target_en": "Gemini 4 Carbon",
+      "type": "price",
+      "change_ja": "標準API価格 $2/$10 → $4/$20",
+      "change_en": "Standard API pricing $2/$10 → $4/$20",
+      "reason_ja": "11月30日で導入特価が終了。12月1日から通常価格が発効。API価格と契約内利用枠は別。",
+      "reason_en": "Introductory pricing ended November 30; standard rates effective December 1. API prices are distinct from subscription quota."
     }
   ]
 }

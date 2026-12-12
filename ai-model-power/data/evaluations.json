@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-24T18:36:00+09:00",
+  "updated_at": "2026-12-12T18:46:48+09:00",
   "evaluation_method": {
     "version": "amp-scale-v1",
     "note_ja": "Artificial Analysis Intelligence Index v5.0.1 のロジット軸を恒久の基準座標として固定し、Gemini 2.5 Flash（2025年6月 / v4.3.2=13）を100とする定数凍結オッズ型換算（alpha=1.0）で現在戦闘力を算出する。v4.3.2のみ実測のモデルは16ペアの凍結ロジット線形ブリッジによる推定値（~表記）とする。",
@@ -1463,6 +1463,56 @@
           "type": "benchmark",
           "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
           "note": "AA Intelligence Index v5.0.1: 33 (1017 / max)"
+        }
+      ]
+    },
+    {
+      "model_id": "openai-gpt-6-3-astra-max",
+      "evaluated_at": "2026-12-12T18:46:48+09:00",
+      "adopted_power": 64,
+      "confidence": "provisional",
+      "basis": {
+        "benchmark": "Artificial Analysis Intelligence Index",
+        "version": "5.0.2",
+        "observed_score": 64
+      },
+      "change_reason_ja": "maxの実測64。固定v5.0.1座標への暫定接続で現在戦闘力を算出。Persistent（63）と混同しない。",
+      "change_reason_en": "Measured max score 64, converted through the provisional v5.0.2 bridge to the fixed v5.0.1 axis. Distinct from persistent (63).",
+      "evidence": [
+        {
+          "type": "benchmark",
+          "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+          "note": "AA Intelligence Index v5.0.2: 64 (max)"
+        },
+        {
+          "type": "official",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "note": "Release / availability"
+        }
+      ]
+    },
+    {
+      "model_id": "meta-muse-ember-1-1-max",
+      "evaluated_at": "2026-12-12T18:46:48+09:00",
+      "adopted_power": 41,
+      "confidence": "provisional",
+      "basis": {
+        "benchmark": "Artificial Analysis Intelligence Index",
+        "version": "5.0.2",
+        "observed_score": 41
+      },
+      "change_reason_ja": "maxの実測41。Muse Code/API提供を確認。通常MuseのGUI導線は未確認。",
+      "change_reason_en": "Measured max score 41. Confirmed Muse Code/API access; ordinary Muse GUI access unconfirmed.",
+      "evidence": [
+        {
+          "type": "benchmark",
+          "url": "https://artificialanalysis.ai/models/muse-ember-1-1",
+          "note": "AA Intelligence Index v5.0.2: 41 (max)"
+        },
+        {
+          "type": "official",
+          "url": "https://research.meta.ai/blog/muse-ember-1-1",
+          "note": "Release / availability"
         }
       ]
     }
