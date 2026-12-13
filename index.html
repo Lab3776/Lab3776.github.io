@@ -1,789 +1,271 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lab 3776 Applications</title>
-  <meta name="description" content="Official documentation and download links for Lab 3776 applications.">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-    
-    :root {
-      --bg: #121212;
-      --surface: #1e1e1e;
-      --surface-glass: rgba(30, 30, 30, 0.6);
-      --border-glass: rgba(255, 255, 255, 0.08);
-      --text: #ffffff;
-      --text-muted: #a0a0a0;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
-      --accent: #10b981;
-      --danger: #ef4444;
-      --card-radius: 20px;
-      --btn-radius: 12px;
-      --font-family: 'Inter', sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: var(--font-family);
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      background-image: 
-        radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.08), transparent 25%),
-        radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.06), transparent 25%);
-      background-attachment: fixed;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    /* Header & i18n Switcher */
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 24px 5%;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .brand {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      background: linear-gradient(135deg, #fff, #a0a0a0);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .lang-switcher {
-      background: var(--surface-glass);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border-glass);
-      color: var(--text);
-      padding: 8px 16px;
-      border-radius: 9999px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.875rem;
-      transition: all 0.2s ease;
-    }
-
-    .lang-switcher:hover {
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    /* Hero Section */
-    .hero {
-      text-align: center;
-      padding: 80px 20px;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      line-height: 1.1;
-      margin-bottom: 24px;
-      letter-spacing: -0.03em;
-    }
-
-    .hero p {
-      font-size: clamp(1rem, 2vw, 1.25rem);
-      color: var(--text-muted);
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    /* Grid Layout */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 5% 80px;
-    }
-
-    .section-title {
-      font-size: 2rem;
-      font-weight: 600;
-      margin-bottom: 32px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border-glass);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 24px;
-    }
-
-    .grid-two {
-      grid-template-columns: repeat(2, minmax(320px, 1fr));
-    }
-
-    /* Glass Card */
-    .card {
-      background: var(--surface-glass);
-      border: 1px solid var(--border-glass);
-      border-radius: var(--card-radius);
-      padding: 32px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-
-    .card.featured {
-      background: linear-gradient(145deg, rgba(30, 30, 30, 0.8), rgba(20, 20, 20, 0.9));
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .card.featured::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 2px;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 16px;
-    }
-
-    .app-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-    }
-
-    .featured .app-title {
-      font-size: 2rem;
-    }
-
-    .badge {
-      background: rgba(16, 185, 129, 0.1);
-      color: var(--accent);
-      padding: 4px 12px;
-      border-radius: 9999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border: 1px solid rgba(16, 185, 129, 0.2);
-      white-space: nowrap;
-    }
-
-    .badge.windows {
-      background: rgba(59, 130, 246, 0.1);
-      color: var(--primary);
-      border: 1px solid rgba(59, 130, 246, 0.2);
-    }
-
-    .badge.web {
-      background: rgba(116, 132, 255, 0.14);
-      color: #a8b2ff;
-      border: 1px solid rgba(116, 132, 255, 0.28);
-    }
-
-    .app-desc {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 32px;
-      flex-grow: 1;
-    }
-
-    .app-meta {
-      display: grid;
-      gap: 8px;
-      margin-bottom: 24px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-glass);
-    }
-
-    .app-meta-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: center;
-      font-size: 0.88rem;
-    }
-
-    .app-meta-label {
-      color: var(--text-muted);
-    }
-
-    .app-meta-value {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .app-meta-value.loading {
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    /* Buttons */
-    .btn-group {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 20px;
-      border-radius: var(--btn-radius);
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
-      cursor: pointer;
-      text-align: center;
-      border: 1px solid transparent;
-      flex: 1;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--text);
-      color: var(--bg);
-    }
-
-    .btn-primary:hover {
-      background: #e2e8f0;
-      box-shadow: 0 0 16px rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-win {
-      background: var(--primary);
-      color: white;
-    }
-    
-    .btn-win:hover {
-      background: var(--primary-hover);
-      box-shadow: 0 0 16px rgba(59, 130, 246, 0.4);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-muted);
-      border-color: var(--border-glass);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text);
-    }
-
-    footer {
-      text-align: center;
-      padding: 40px;
-      border-top: 1px solid var(--border-glass);
-      color: var(--text-muted);
-      font-size: 0.875rem;
-    }
-
-    .footer-links {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .footer-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text-muted);
-      transition: color 0.2s ease;
-    }
-
-    .footer-link:hover {
-      color: var(--text);
-    }
-
-    .footer-link svg {
-      width: 16px;
-      height: 16px;
-      fill: currentColor;
-      flex: 0 0 auto;
-    }
-
-    @media (max-width: 768px) {
-      .grid-two {
-        grid-template-columns: 1fr;
-      }
-
-      .btn-row {
-        flex-direction: column;
-      }
-    }
-  </style>
+  <meta name="description" content="Official portal for applications developed by Lab 3776. Find downloads, privacy policies, and documentation for Web, Android, and Windows apps.">
+  <script>
+    (function () {
+      var t = localStorage.getItem("lab3776_theme");
+      if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-
-  <header class="header">
-    <div class="brand">Lab 3776</div>
-    <button class="lang-switcher" id="langToggle">🌐 EN</button>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-link" href="./">
+        <span class="brand-mark">37</span>
+        <span>Lab 3776</span>
+      </a>
+      <div class="header-controls">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme"></button>
+        <button type="button" class="pill-btn" id="langToggle">EN</button>
+      </div>
+    </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <h1 data-ja="ソフトウェア＆ツール" data-en="Software & Tools">Software & Tools</h1>
-      <p data-ja="Lab 3776が開発するアプリケーションの公式配布サイト。ダウンロードやポリシー情報を確認できます。" data-en="The official portal for applications developed by Lab 3776. Find downloads, privacy policies, and documentation.">The official portal for applications developed by Lab 3776. Find downloads, privacy policies, and documentation.</p>
+  <main class="portal-wrap">
+    <section class="intro-bar">
+      <h1 id="heroTitle">Lab 3776 Applications</h1>
+      <p id="heroSub">Official portal for Web, Android, and Windows apps by Lab 3776.</p>
     </section>
 
-    <div class="container">
-      <h2 class="section-title" data-ja="Web データベース＆ツール" data-en="Web Databases & Tools">Web Databases & Tools</h2>
-      <div class="grid" style="margin-bottom: 64px;">
-        <article class="card featured">
-          <div class="card-header">
-            <h3 class="app-title" data-ja="AIモデル戦闘力データベース" data-en="AI Model Power Database">AI Model Power Database</h3>
-            <span class="badge web">Web</span>
-          </div>
-          <p class="app-desc" data-ja="主要AIモデルの現在戦闘力（性能指標）・標準APIコスト・コスパ・無料利用・ローカル実行可否をひとつの表で横断比較できる公開データベース。ブラウザだけで即座に検索・並び替えできます。" data-en="A public database for comparing current model power, standard API cost, cost-performance, free access, and local availability across major AI models in one searchable table.">A public database for comparing current model power, standard API cost, cost-performance, free access, and local availability across major AI models in one searchable table.</p>
-          <div class="btn-group">
-            <a href="ai-model-power/" class="btn btn-primary" data-ja="データベースを開く" data-en="Open Database">Open Database</a>
-            <div class="btn-row">
-              <a href="ai-model-power/history.html" class="btn btn-secondary" data-ja="更新履歴を見る" data-en="View History">View History</a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <h2 class="section-title" data-ja="Web ゲーム（試作）" data-en="Web Games (Prototype)">Web Games (Prototype)</h2>
-      <div class="grid" style="margin-bottom: 64px;">
-        <article class="card">
-          <div class="card-header">
-            <h3 class="app-title" data-ja="ほしねるね" data-en="Hoshinerune">Hoshinerune</h3>
-            <span class="badge web" data-ja="試作" data-en="Prototype">Prototype</span>
-          </div>
-          <p class="app-desc" data-ja="動物たちが暮らす小さな島を神様視点で眺める箱庭ゲーム（試作）。住民は自動で村を作り、文明を進めていきます。文字や数字は出しません。雨・落雷・噴火で干渉できます。ブラウザ内に自動保存されます。" data-en="A miniature-garden game (prototype) where you watch a small island of animal residents from a god's-eye view. They build their village and advance their civilization on their own. No text or numbers are shown. Intervene with rain, lightning, and eruptions. Progress is saved automatically in your browser.">A miniature-garden game (prototype) where you watch a small island of animal residents from a god's-eye view. They build their village and advance their civilization on their own. No text or numbers are shown. Intervene with rain, lightning, and eruptions. Progress is saved automatically in your browser.</p>
-          <div class="btn-group">
-            <a href="hoshinerune/" class="btn btn-primary" data-ja="遊ぶ（試作）" data-en="Play (Prototype)">Play (Prototype)</a>
-          </div>
-        </article>
-      </div>
-
-      <h2 class="section-title" data-ja="Windows アプリケーション" data-en="Windows Applications">Windows Applications</h2>
-      <div class="grid grid-two" style="margin-bottom: 64px;">
-        <article class="card">
-          <div class="card-header">
-            <h3 class="app-title">Viewer3776win</h3>
-            <span class="badge windows">Windows</span>
-          </div>
-          <p class="app-desc" data-ja="Windows標準機能だけで構築された、超軽量で汎用性の高いファイルビューア。画像、PDF、動画、音声、HTML、RTFなど多種多様なフォーマットを単一の実行ファイルで瞬時に開くことができます。インストール不要で動作します。" data-en="An ultra-lightweight, versatile file viewer built using standard Windows APIs. Instantly open images, PDFs, media, HTML, RTF, and more with a single standalone executable. No installation required.">An ultra-lightweight, versatile file viewer built using standard Windows APIs. Instantly open images, PDFs, media, HTML, RTF, and more with a single standalone executable. No installation required.</p>
-          <div class="app-meta" id="viewer3776winReleaseCard">
-            <div class="app-meta-row">
-              <span class="app-meta-label" data-ja="最新版" data-en="Latest">Latest</span>
-              <span class="app-meta-value loading" data-release-version>Loading...</span>
-            </div>
-            <div class="app-meta-row">
-              <span class="app-meta-label" data-ja="公開日" data-en="Published">Published</span>
-              <span class="app-meta-value loading" data-release-date>Loading...</span>
-            </div>
-          </div>
-          <div class="btn-group">
-            <a href="viewer3776win/" class="btn btn-win" data-ja="詳細ページを見る" data-en="View Details">View Details</a>
-            <div class="btn-row">
-              <a href="https://github.com/Lab3776/viewer3776win-downloads/releases" class="btn btn-secondary" data-viewer-download-link data-ja="ダウンロード (.zip)" data-en="Download (.zip)">Download (.zip)</a>
-              <a href="https://github.com/Lab3776/viewer3776win-downloads/releases" class="btn btn-secondary" data-viewer-release-link data-ja="更新履歴" data-en="Release Notes">Release Notes</a>
-              <a href="https://apps.microsoft.com/detail/9N3K90Q9X9L8" class="btn btn-secondary" data-ja="Microsoft Store" data-en="Microsoft Store">Microsoft Store</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <h3 class="app-title">MoniCon3776win</h3>
-            <span class="badge windows">Windows</span>
-          </div>
-          <p class="app-desc" data-ja="マルチモニター環境での輝度やコントラスト、入力ソースの切り替えを直感的に行える管理ツール。複数のモニターを1つの画面で一括管理し、ホットキーによる瞬時の呼び出しに対応しています。" data-en="An application that allows you to intuitively manage the brightness, contrast, and input sources of multiple monitors in a list.">An application that allows you to intuitively manage the brightness, contrast, and input sources of multiple monitors in a list.</p>
-          <div class="app-meta" id="monicon3776winReleaseCard">
-            <div class="app-meta-row">
-              <span class="app-meta-label" data-ja="最新版" data-en="Latest">Latest</span>
-              <span class="app-meta-value loading" data-release-version>Loading...</span>
-            </div>
-            <div class="app-meta-row">
-              <span class="app-meta-label" data-ja="公開日" data-en="Published">Published</span>
-              <span class="app-meta-value loading" data-release-date>Loading...</span>
-            </div>
-          </div>
-          <div class="btn-group">
-            <a href="monicon3776win/" class="btn btn-win" data-ja="詳細ページを見る" data-en="View Details">View Details</a>
-            <div class="btn-row">
-              <a href="https://github.com/Lab3776/MoniCon3776win-downloads/releases" class="btn btn-secondary" data-monicon-download-link data-ja="ダウンロード (.zip)" data-en="Download (.zip)">Download (.zip)</a>
-              <a href="https://github.com/Lab3776/MoniCon3776win-downloads/releases" class="btn btn-secondary" data-monicon-release-link data-ja="更新履歴" data-en="Release Notes">Release Notes</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <h3 class="app-title">Note3776win</h3>
-            <span class="badge windows">Windows</span>
-          </div>
-          <p class="app-desc" data-ja="Clipboard 自動収集、Markdown の見やすさ、常駐利用を重視した Windows 向けテキストエディタです。インストール不要で動作し、タブ付き編集、軽量な Markdown 装飾、表整形を 1 本にまとめています。" data-en="A portable Windows text editor focused on clipboard capture, Markdown readability, and tray-friendly workflow. It combines tabbed editing, lightweight Markdown styling, and table formatting in a single standalone package.">A portable Windows text editor focused on clipboard capture, Markdown readability, and tray-friendly workflow. It combines tabbed editing, lightweight Markdown styling, and table formatting in a single standalone package.</p>
-          <div class="app-meta" id="note3776winReleaseCard">
-            <div class="app-meta-row">
-              <span class="app-meta-label" data-ja="最新版" data-en="Latest">Latest</span>
-              <span class="app-meta-value loading" data-note-release-version>Loading...</span>
-            </div>
-            <div class="app-meta-row">
-              <span class="app-meta-label" data-ja="公開日" data-en="Published">Published</span>
-              <span class="app-meta-value loading" data-note-release-date>Loading...</span>
-            </div>
-          </div>
-          <div class="btn-group">
-            <a href="note3776win/" class="btn btn-win" data-ja="詳細ページを見る" data-en="View Details">View Details</a>
-            <div class="btn-row">
-              <a href="https://github.com/Lab3776/note3776win-downloads/releases" class="btn btn-secondary" data-note-download-link data-ja="ダウンロード (.zip)" data-en="Download (.zip)">Download (.zip)</a>
-              <a href="https://github.com/Lab3776/note3776win-downloads/releases" class="btn btn-secondary" data-note-release-link data-ja="更新履歴" data-en="Release Notes">Release Notes</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <h3 class="app-title">Sticker3776win</h3>
-            <span class="badge windows">Windows</span>
-          </div>
-          <p class="app-desc" data-ja="よく使うステッカーや画像を素早く呼び出して貼り付けることができる、Windows 向け常駐型ステッカーアプリ。キーボードショートカットで瞬時に起動し、クリップボード経由で様々なアプリへシームレスに送信できます。" data-en="A resident Windows sticker app that lets you quickly summon and paste your favorite stickers. Launch instantly with a keyboard shortcut and send seamlessly to any app via the clipboard.">A resident Windows sticker app that lets you quickly summon and paste your favorite stickers. Launch instantly with a keyboard shortcut and send seamlessly to any app via the clipboard.</p>
-          <div class="app-meta" id="stickerWinReleaseCard">
-            <div class="app-meta-row">
-              <span class="app-meta-label" data-ja="最新版" data-en="Latest">Latest</span>
-              <span class="app-meta-value loading" data-stickerwin-release-version>Loading...</span>
-            </div>
-            <div class="app-meta-row">
-              <span class="app-meta-label" data-ja="公開日" data-en="Published">Published</span>
-              <span class="app-meta-value loading" data-stickerwin-release-date>Loading...</span>
-            </div>
-          </div>
-          <div class="btn-group">
-            <a href="sticker3776win/" class="btn btn-win" data-ja="詳細ページを見る" data-en="View Details">View Details</a>
-            <div class="btn-row">
-              <a href="https://github.com/Lab3776/sticker3776win-downloads/releases" class="btn btn-secondary" data-stickerwin-download-link data-ja="ダウンロード (.zip)" data-en="Download (.zip)">Download (.zip)</a>
-              <a href="https://github.com/Lab3776/sticker3776win-downloads/releases" class="btn btn-secondary" data-stickerwin-release-link data-ja="更新履歴" data-en="Release Notes">Release Notes</a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <h2 class="section-title" data-ja="Android アプリケーション" data-en="Android Applications">Android Applications</h2>
-      <div class="grid">
-        <article class="card featured">
-          <div class="card-header">
-            <h3 class="app-title">TransLayer 3776</h3>
-            <span class="badge">Featured</span>
-          </div>
-          <p class="app-desc" data-ja="画面上のテキストをリアルタイムでAI翻訳し、オーバーレイ表示する強力なアシスタントツール。海外ゲームのプレイや、外国語アプリの利用時に画面上の文字をそのまま翻訳して被せて表示します。" data-en="A powerful assistant tool that translates on-screen text in real-time using AI and displays it as an overlay. Perfect for playing foreign games or using apps in other languages without losing context.">A powerful assistant tool that translates on-screen text in real-time using AI and displays it as an overlay. Perfect for playing foreign games or using apps in other languages without losing context.</p>
-          <div class="btn-group">
-            <a href="https://play.google.com/store/apps/details?id=com.lab3776.translayer3776" class="btn btn-primary" data-ja="Google Play で取得" data-en="Get on Google Play">Get on Google Play</a>
-            <div class="btn-row">
-              <a href="translayer3776/privacy-policy.html" class="btn btn-secondary" data-ja="プライバシーポリシー" data-en="Privacy Policy">Privacy Policy</a>
-              <a href="translayer3776/oss-licenses.html" class="btn btn-secondary" data-ja="OSS ライセンス" data-en="OSS Licenses">OSS Licenses</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <h3 class="app-title">QR3776</h3>
-            <span class="badge">Android</span>
-          </div>
-          <p class="app-desc" data-ja="無駄を一切省いた、シンプルで高速なQRコードリーダー。必要な時にすぐに起動し、迷うことなく読み取ることができます。" data-en="A simple, lightning-fast QR code reader stripped of all unnecessary features. Opens instantly when you need it, scanning without hesitation.">A simple, lightning-fast QR code reader stripped of all unnecessary features. Opens instantly when you need it, scanning without hesitation.</p>
-          <div class="btn-group">
-            <a href="https://play.google.com/store/apps/details?id=com.lab3776.qr3776" class="btn btn-primary" data-ja="Google Play で取得" data-en="Get on Google Play">Get on Google Play</a>
-            <div class="btn-row">
-              <a href="qr3776/privacy-policy.html" class="btn btn-secondary" data-ja="プライバシーポリシー" data-en="Privacy Policy">Privacy Policy</a>
-              <a href="qr3776/oss-licenses.html" class="btn btn-secondary" data-ja="OSS ライセンス" data-en="OSS Licenses">OSS Licenses</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <h3 class="app-title">Resizer 3776</h3>
-            <span class="badge">Android</span>
-          </div>
-          <p class="app-desc" data-ja="画像のリサイズだけに特化した軽量アプリ。SNSへのアップロード前や容量節約のために、数タップで素早くサイズを変更できます。" data-en="A lightweight application dedicated solely to image resizing. Quickly change dimensions in a few taps before uploading to social media or to save space.">A lightweight application dedicated solely to image resizing. Quickly change dimensions in a few taps before uploading to social media or to save space.</p>
-          <div class="btn-group">
-            <a href="https://play.google.com/store/apps/details?id=com.lab3776.resizer3776" class="btn btn-primary" data-ja="Google Play で取得" data-en="Get on Google Play">Get on Google Play</a>
-            <div class="btn-row">
-              <a href="resizer3776/privacy-policy.html" class="btn btn-secondary" data-ja="プライバシーポリシー" data-en="Privacy Policy">Privacy Policy</a>
-              <a href="resizer3776/oss-licenses.html" class="btn btn-secondary" data-ja="OSS ライセンス" data-en="OSS Licenses">OSS Licenses</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-header">
-            <h3 class="app-title">Sticker3776</h3>
-            <span class="badge">Android</span>
-          </div>
-          <p class="app-desc" data-ja="よく使うステッカーを最速で呼び出し、共有・コピーできるピッカーアプリ。クイック設定タイルから一瞬で起動し、どんなアプリへもスムーズにステッカーを送れます。" data-en="A lightning-fast picker for your most used stickers. Launch instantly from the Quick Settings tile and share stickers effortlessly to any application.">A lightning-fast picker for your most used stickers. Launch instantly from the Quick Settings tile and share stickers effortlessly to any application.</p>
-          <div class="btn-group">
-            <a href="https://play.google.com/store/apps/details?id=com.lab3776.sticker3776" class="btn btn-primary" data-ja="Google Play で取得" data-en="Get on Google Play">Get on Google Play</a>
-            <div class="btn-row">
-              <a href="sticker3776/privacy-policy.html" class="btn btn-secondary" data-ja="プライバシーポリシー" data-en="Privacy Policy">Privacy Policy</a>
-              <a href="sticker3776/oss-licenses.html" class="btn btn-secondary" data-ja="OSS ライセンス" data-en="OSS Licenses">OSS Licenses</a>
-            </div>
-          </div>
-        </article>
+    <div class="controls-stack">
+      <div class="filter-chips" id="filterChips" role="tablist" aria-label="Filter by platform"></div>
+      <div class="search-box">
+        <span id="searchIcon"></span>
+        <input type="search" class="search-input" id="searchInput" autocomplete="off" aria-label="Search applications">
       </div>
     </div>
+
+    <div id="listRoot"></div>
   </main>
 
-  <footer>
-    <p>&copy; Lab 3776. All rights reserved.</p>
-    <div class="footer-links">
-      <a href="https://x.com/Lab3776" class="footer-link" target="_blank" rel="noopener noreferrer" aria-label="X / @Lab3776">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M18.244 2H21.5l-7.117 8.134L22.75 22h-6.553l-5.13-7.12L4.84 22H1.58l7.61-8.7L1.25 2h6.72l4.636 6.443L18.244 2Zm-1.141 18h1.804L6.99 3.896H5.055L17.103 20Z"/>
-        </svg>
-        <span data-ja="@Lab3776" data-en="@Lab3776">@Lab3776</span>
-      </a>
-    </div>
+  <footer class="site-footer">
+    <div>&copy; Lab 3776. All rights reserved.</div>
+    <a class="footer-social" href="https://x.com/Lab3776" target="_blank" rel="noopener noreferrer" aria-label="X / @Lab3776">
+      <span id="xIcon"></span>
+      <span>@Lab3776</span>
+    </a>
   </footer>
 
   <script src="release-feed.js"></script>
+  <script src="assets/js/site-common.js"></script>
+  <script src="assets/js/apps-catalog.js"></script>
   <script>
-    (function(){
-      const toggleBtn = document.getElementById('langToggle');
-      const elements = document.querySelectorAll('[data-en][data-ja]');
-      const releaseVersion = document.querySelector('[data-release-version]');
-      const releaseDate = document.querySelector('[data-release-date]');
-      const noteReleaseVersion = document.querySelector('[data-note-release-version]');
-      const noteReleaseDate = document.querySelector('[data-note-release-date]');
-      const stickerWinReleaseVersion = document.querySelector('[data-stickerwin-release-version]');
-      const stickerWinReleaseDate = document.querySelector('[data-stickerwin-release-date]');
-      
-      // Auto detect user language, default to 'en', but use localStorage if set
-      let currentLang = localStorage.getItem('lab3776_lang');
-      if(!currentLang) {
-        currentLang = navigator.language.startsWith('ja') ? 'ja' : 'en';
+    (function () {
+      var UI = window.Lab3776UI;
+      var C = window.Lab3776Catalog;
+      var releaseCache = {};
+
+      var state = {
+        lang: UI.getLang(),
+        category: "all",
+        query: "",
+        openIds: {}
+      };
+
+      var heroTitle = document.getElementById("heroTitle");
+      var heroSub = document.getElementById("heroSub");
+      var filterChips = document.getElementById("filterChips");
+      var searchInput = document.getElementById("searchInput");
+      var listRoot = document.getElementById("listRoot");
+      var langBtn = document.getElementById("langToggle");
+      var themeBtn = document.getElementById("themeToggle");
+
+      document.getElementById("searchIcon").innerHTML = UI.iconSvg("search");
+      document.getElementById("xIcon").innerHTML = UI.iconSvg("x");
+      UI.updateThemeButton(themeBtn);
+
+      function shortActionLabel(app, lang) {
+        if (app.category === "web") return lang === "ja" ? "開く" : "Open";
+        if (app.category === "windows") return lang === "ja" ? "詳細" : "Details";
+        return "Play";
       }
 
-      function updateLanguage(lang) {
-        elements.forEach(el => {
-          el.textContent = el.getAttribute(`data-${lang}`);
+      function renderControls() {
+        UI.setLang(state.lang);
+
+        heroTitle.textContent = state.lang === "ja" ? "ソフトウェア＆ツール" : "Software & Tools";
+        heroSub.textContent = state.lang === "ja"
+          ? "Lab 3776 の公式配布サイト。各行をタップすると詳細・ダウンロード・ポリシーを展開できます。"
+          : "Official portal for Lab 3776 apps. Tap any row to expand downloads, notes, and policy links.";
+        searchInput.placeholder = state.lang === "ja" ? "アプリ名・機能で検索..." : "Search apps...";
+        langBtn.textContent = state.lang === "ja" ? "EN" : "JA";
+
+        filterChips.innerHTML = C.CATEGORIES.map(function (cat) {
+          var active = state.category === cat.id ? " active" : "";
+          return '<button type="button" class="filter-chip' + active + '" data-cat="' + cat.id + '" role="tab" aria-selected="' + (state.category === cat.id ? "true" : "false") + '">' +
+            C.escapeHtml(cat.label[state.lang]) +
+            '<span class="chip-count">' + C.countByCategory(cat.id) + '</span>' +
+            '</button>';
+        }).join("");
+      }
+
+      function renderList() {
+        var q = state.query.trim().toLowerCase();
+        var filtered = C.APPS.filter(function (app) {
+          if (state.category !== "all" && app.category !== state.category) return false;
+          if (!q) return true;
+          var hay = (app.name.ja + " " + app.name.en + " " + app.desc.ja + " " + app.desc.en + " " + app.category).toLowerCase();
+          return hay.indexOf(q) !== -1;
         });
-        toggleBtn.textContent = lang === 'ja' ? '🌐 JP' : '🌐 EN';
-        document.documentElement.lang = lang;
-        if (releaseDate && releaseDate.dataset.isoDate) {
-          releaseDate.textContent = window.Lab3776ReleaseFeed.formatPublishedDate(releaseDate.dataset.isoDate, lang);
-          releaseDate.classList.remove('loading');
-        }
-        if (noteReleaseDate && noteReleaseDate.dataset.isoDate) {
-          noteReleaseDate.textContent = window.Lab3776ReleaseFeed.formatPublishedDate(noteReleaseDate.dataset.isoDate, lang);
-          noteReleaseDate.classList.remove('loading');
-        }
-        if (stickerWinReleaseDate && stickerWinReleaseDate.dataset.isoDate) {
-          stickerWinReleaseDate.textContent = window.Lab3776ReleaseFeed.formatPublishedDate(stickerWinReleaseDate.dataset.isoDate, lang);
-          stickerWinReleaseDate.classList.remove('loading');
-        }
-      }
 
-      const moniconReleaseVersion = document.querySelector('#monicon3776winReleaseCard [data-release-version]');
-      const moniconReleaseDate = document.querySelector('#monicon3776winReleaseCard [data-release-date]');
-
-      async function loadMoniconRelease() {
-        if (!moniconReleaseVersion || !moniconReleaseDate || !window.Lab3776ReleaseFeed) {
+        if (filtered.length === 0) {
+          listRoot.innerHTML = '<div class="empty-state">' +
+            (state.lang === "ja" ? "条件に一致するアプリがありません。" : "No matching applications found.") +
+            '</div>';
           return;
         }
 
-        try {
-          const release = await window.Lab3776ReleaseFeed.fetchLatestRelease({
-            owner: 'Lab3776',
-            repo: 'MoniCon3776win-downloads',
-            summaryCount: 3
-          });
+        var rows = filtered.map(function (app) {
+          var rel = releaseCache[app.id] || null;
+          var isOpen = !!state.openIds[app.id];
+          var targetAttr = app.primaryAction.external ? ' target="_blank" rel="noopener noreferrer"' : "";
 
-          moniconReleaseVersion.textContent = release.tagName || release.title || 'Latest';
-          moniconReleaseVersion.classList.remove('loading');
-          moniconReleaseDate.dataset.isoDate = release.publishedAt || '';
-          moniconReleaseDate.textContent = window.Lab3776ReleaseFeed.formatPublishedDate(release.publishedAt, currentLang);
-          moniconReleaseDate.classList.remove('loading');
-
-          const downloadLink = document.querySelector('[data-monicon-download-link]');
-          if (downloadLink && release.asset && release.asset.browser_download_url) {
-            downloadLink.href = release.asset.browser_download_url;
+          var quickHtml = "";
+          if (app.category === "windows" && app.secondaryActions.length > 0) {
+            var dl = app.secondaryActions.find(function (a) { return a.role === "download"; });
+            if (dl) {
+              var dlHref = (rel && rel.downloadUrl) ? rel.downloadUrl : dl.href;
+              quickHtml = '<div class="desktop-quick">' +
+                '<a class="btn btn-subtle" href="' + C.escapeHtml(dlHref) + '" target="_blank" rel="noopener noreferrer">' +
+                  UI.iconSvg("download") + '<span>ZIP</span>' +
+                '</a>' +
+              '</div>';
+            }
           }
 
-          const releaseLink = document.querySelector('[data-monicon-release-link]');
-          if (releaseLink && release.htmlUrl) {
-            releaseLink.href = release.htmlUrl.replace(/\/tag\/[^/]+$/, '');
+          var metaText = "";
+          if (rel && rel.version) {
+            var formattedDate = rel.dateIso && window.Lab3776ReleaseFeed
+              ? window.Lab3776ReleaseFeed.formatPublishedDate(rel.dateIso, state.lang)
+              : "";
+            metaText = (state.lang === "ja" ? "最新版: " : "Latest: ") + rel.version +
+              (formattedDate ? " (" + formattedDate + ")" : "");
+          } else if (app.repo) {
+            metaText = app.metaTag[state.lang] + " / " + (state.lang === "ja" ? "最新リリース確認中..." : "Checking latest release...");
+          } else if (app.metaTag) {
+            metaText = app.metaTag[state.lang];
           }
-        } catch (error) {
-          moniconReleaseVersion.textContent = 'GitHub';
-          moniconReleaseVersion.classList.remove('loading');
-          moniconReleaseDate.textContent = currentLang === 'ja' ? 'Release ページで確認' : 'See Release page';
-          moniconReleaseDate.classList.remove('loading');
-        }
+
+          var secLinks = (app.secondaryActions || []).map(function (act) {
+            var href = act.href;
+            if (rel && act.role === "download" && rel.downloadUrl) href = rel.downloadUrl;
+            if (rel && act.role === "release" && rel.releaseUrl) href = rel.releaseUrl;
+            var t = act.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+            return '<a class="btn btn-subtle" href="' + C.escapeHtml(href) + '"' + t + '>' +
+              C.escapeHtml(act.label[state.lang]) + '</a>';
+          }).join("");
+
+          var legalLinks = "";
+          if (app.legalLinks && app.legalLinks.length > 0) {
+            legalLinks = '<span class="drawer-legal">' + app.legalLinks.map(function (lk) {
+              var t = lk.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+              return '<a href="' + C.escapeHtml(lk.href) + '"' + t + '>' + C.escapeHtml(lk.label[state.lang]) + '</a>';
+            }).join("") + '</span>';
+          }
+
+          return '<div class="list-item' + (isOpen ? " open" : "") + '" data-id="' + app.id + '">' +
+            '<div class="list-row" data-row-toggle="' + app.id + '">' +
+              C.renderAppIcon(app, state.lang) +
+              '<div class="item-main">' +
+                '<div class="item-head">' +
+                  '<span class="item-name">' + C.escapeHtml(app.name[state.lang]) + '</span>' +
+                  '<span class="cat-badge ' + app.accent + '">' + C.escapeHtml(app.badge[state.lang]) + '</span>' +
+                  (rel && rel.version ? '<span class="item-ver">' + C.escapeHtml(rel.version) + '</span>' : "") +
+                '</div>' +
+                '<p class="item-sub">' + C.escapeHtml(app.shortDesc[state.lang]) + '</p>' +
+              '</div>' +
+              '<div class="row-actions">' +
+                quickHtml +
+                '<a class="btn btn-primary row-primary" href="' + C.escapeHtml(app.primaryAction.href) + '"' + targetAttr + '>' +
+                  '<span class="label-short">' + C.escapeHtml(shortActionLabel(app, state.lang)) + '</span>' +
+                  '<span class="label-long">' + C.escapeHtml(app.primaryAction.label[state.lang]) + '</span>' +
+                '</a>' +
+                '<button type="button" class="expand-btn" data-toggle="' + app.id + '" aria-expanded="' + (isOpen ? "true" : "false") + '" aria-label="Details">' +
+                  UI.iconSvg("chevron") +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="item-drawer">' +
+              '<p class="drawer-desc">' + C.escapeHtml(app.desc[state.lang]) + '</p>' +
+              (metaText ? '<div class="drawer-meta">' + C.escapeHtml(metaText) + '</div>' : "") +
+              '<div class="drawer-links">' + secLinks + legalLinks + '</div>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+
+        listRoot.innerHTML = '<div class="list-shell">' + rows + '</div>';
       }
 
-      async function loadViewerRelease() {
-        if (!releaseVersion || !releaseDate || !window.Lab3776ReleaseFeed) {
-          return;
-        }
-
-        try {
-          const release = await window.Lab3776ReleaseFeed.fetchLatestRelease({
-            owner: 'Lab3776',
-            repo: 'viewer3776win-downloads',
+      function fetchReleases() {
+        if (!window.Lab3776ReleaseFeed) return;
+        C.APPS.forEach(function (app) {
+          if (!app.repo) return;
+          window.Lab3776ReleaseFeed.fetchLatestRelease({
+            owner: app.repo.owner,
+            repo: app.repo.name,
             summaryCount: 3
+          }).then(function (release) {
+            releaseCache[app.id] = {
+              version: release.tagName || release.title || "Latest",
+              dateIso: release.publishedAt || "",
+              downloadUrl: release.asset && release.asset.browser_download_url ? release.asset.browser_download_url : null,
+              releaseUrl: release.htmlUrl ? release.htmlUrl.replace(/\/tag\/[^/]+$/, "") : null
+            };
+            renderList();
+          }).catch(function () {
+            releaseCache[app.id] = {
+              version: "GitHub",
+              dateIso: "",
+              downloadUrl: null,
+              releaseUrl: null
+            };
+            renderList();
           });
-
-          releaseVersion.textContent = release.tagName || release.title || 'Latest';
-          releaseVersion.classList.remove('loading');
-          releaseDate.dataset.isoDate = release.publishedAt || '';
-          releaseDate.textContent = window.Lab3776ReleaseFeed.formatPublishedDate(release.publishedAt, currentLang);
-          releaseDate.classList.remove('loading');
-
-          const downloadLink = document.querySelector('[data-viewer-download-link]');
-          if (downloadLink && release.asset && release.asset.browser_download_url) {
-            downloadLink.href = release.asset.browser_download_url;
-          }
-
-          const releaseLink = document.querySelector('[data-viewer-release-link]');
-          if (releaseLink && release.htmlUrl) {
-            releaseLink.href = release.htmlUrl.replace(/\/tag\/[^/]+$/, '');
-          }
-        } catch (error) {
-          releaseVersion.textContent = 'GitHub';
-          releaseVersion.classList.remove('loading');
-          releaseDate.textContent = currentLang === 'ja' ? 'Release ページで確認' : 'See Release page';
-          releaseDate.classList.remove('loading');
-        }
-      }
-
-      async function loadNoteRelease() {
-        if (!noteReleaseVersion || !noteReleaseDate || !window.Lab3776ReleaseFeed) {
-          return;
-        }
-
-        try {
-          const release = await window.Lab3776ReleaseFeed.fetchLatestRelease({
-            owner: 'Lab3776',
-            repo: 'note3776win-downloads',
-            summaryCount: 3
-          });
-
-          noteReleaseVersion.textContent = release.tagName || release.title || 'Latest';
-          noteReleaseVersion.classList.remove('loading');
-          noteReleaseDate.dataset.isoDate = release.publishedAt || '';
-          noteReleaseDate.textContent = window.Lab3776ReleaseFeed.formatPublishedDate(release.publishedAt, currentLang);
-          noteReleaseDate.classList.remove('loading');
-
-          const downloadLink = document.querySelector('[data-note-download-link]');
-          if (downloadLink && release.asset && release.asset.browser_download_url) {
-            downloadLink.href = release.asset.browser_download_url;
-          }
-
-          const releaseLink = document.querySelector('[data-note-release-link]');
-          if (releaseLink && release.htmlUrl) {
-            releaseLink.href = release.htmlUrl.replace(/\/tag\/[^/]+$/, '');
-          }
-        } catch (error) {
-          noteReleaseVersion.textContent = 'GitHub';
-          noteReleaseVersion.classList.remove('loading');
-          noteReleaseDate.textContent = currentLang === 'ja' ? 'Release ページで確認' : 'See Release page';
-          noteReleaseDate.classList.remove('loading');
-        }
-      }
-
-      async function loadStickerWinRelease() {
-        if (!stickerWinReleaseVersion || !stickerWinReleaseDate || !window.Lab3776ReleaseFeed) {
-          return;
-        }
-
-        try {
-          const release = await window.Lab3776ReleaseFeed.fetchLatestRelease({
-            owner: 'Lab3776',
-            repo: 'sticker3776win-downloads',
-            summaryCount: 3
-          });
-
-          stickerWinReleaseVersion.textContent = release.tagName || release.title || 'Latest';
-          stickerWinReleaseVersion.classList.remove('loading');
-          stickerWinReleaseDate.dataset.isoDate = release.publishedAt || '';
-          stickerWinReleaseDate.textContent = window.Lab3776ReleaseFeed.formatPublishedDate(release.publishedAt, currentLang);
-          stickerWinReleaseDate.classList.remove('loading');
-
-          const downloadLink = document.querySelector('[data-stickerwin-download-link]');
-          if (downloadLink && release.asset && release.asset.browser_download_url) {
-            downloadLink.href = release.asset.browser_download_url;
-          }
-
-          const releaseLink = document.querySelector('[data-stickerwin-release-link]');
-          if (releaseLink && release.htmlUrl) {
-            releaseLink.href = release.htmlUrl.replace(/\/tag\/[^/]+$/, '');
-          }
-        } catch (error) {
-          stickerWinReleaseVersion.textContent = 'GitHub';
-          stickerWinReleaseVersion.classList.remove('loading');
-          stickerWinReleaseDate.textContent = currentLang === 'ja' ? 'Release ページで確認' : 'See Release page';
-          stickerWinReleaseDate.classList.remove('loading');
-        }
-      }
-
-      // Initialize
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => {
-          updateLanguage(currentLang);
-          loadViewerRelease();
-      loadMoniconRelease();
-          loadNoteRelease();
-          loadStickerWinRelease();
         });
-      } else {
-        updateLanguage(currentLang);
-        loadViewerRelease();
-      loadMoniconRelease();
-        loadNoteRelease();
-        loadStickerWinRelease();
       }
 
-      // Toggle event
-      toggleBtn.addEventListener('click', () => {
-        currentLang = currentLang === 'en' ? 'ja' : 'en';
-        localStorage.setItem('lab3776_lang', currentLang);
-        updateLanguage(currentLang);
+      listRoot.addEventListener("click", function (e) {
+        if (e.target.closest("a")) return;
+        var toggle = e.target.closest("[data-toggle]") || e.target.closest("[data-row-toggle]");
+        if (!toggle) return;
+        var id = toggle.getAttribute("data-toggle") || toggle.getAttribute("data-row-toggle");
+        state.openIds[id] = !state.openIds[id];
+        renderList();
       });
+
+      filterChips.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-cat]");
+        if (!btn) return;
+        state.category = btn.getAttribute("data-cat");
+        renderControls();
+        renderList();
+      });
+
+      searchInput.addEventListener("input", function () {
+        state.query = searchInput.value;
+        renderList();
+      });
+
+      langBtn.addEventListener("click", function () {
+        state.lang = state.lang === "ja" ? "en" : "ja";
+        renderControls();
+        renderList();
+      });
+
+      themeBtn.addEventListener("click", function () {
+        UI.toggleTheme();
+        UI.updateThemeButton(themeBtn);
+      });
+
+      renderControls();
+      renderList();
+      fetchReleases();
     })();
   </script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "37806202569e49508251ad965028bf6e"}'></script><!-- End Cloudflare Web Analytics -->
