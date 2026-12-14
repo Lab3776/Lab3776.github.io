@@ -53,6 +53,31 @@ window.Lab3776Catalog = (function () {
       legalLinks: []
     },
     {
+      id: "uchiteria",
+      category: "web",
+      monogram: "UC",
+      fallbackGlyph: "island",
+      accent: "web-game",
+      name: { ja: "うちてりあ", en: "Uchiteria" },
+      badge: { ja: "Web 試作", en: "Prototype" },
+      shortDesc: {
+        ja: "島にテントを置いて家族を迎え、家を大きくしながら内装と着せ替えを整えるドールハウス箱庭ゲーム。",
+        en: "A dollhouse miniature-garden game: pitch a tent, welcome a family, grow your home, and style interiors."
+      },
+      desc: {
+        ja: "島にテントを置いて家族を迎え、家を大きくしながら内装と着せ替えを整えるドールハウス的な箱庭ゲーム（試作）。住人は自動で生活します。ブラウザ内に自動保存され、セーブの書き出し／読み込みにも対応しています。",
+        en: "A dollhouse-style miniature-garden game (prototype) where you pitch a tent on an island, welcome a family, expand your home, and customize interiors and outfits. Residents live autonomously. Progress is saved automatically in your browser, with save export and import support."
+      },
+      metaTag: { ja: "ブラウザで即プレイ・書き出し/読込対応", en: "Play in browser · Save export/import" },
+      primaryAction: {
+        label: { ja: "遊ぶ（試作）", en: "Play (Prototype)" },
+        href: "uchiteria/",
+        external: false
+      },
+      secondaryActions: [],
+      legalLinks: []
+    },
+    {
       id: "viewer3776win",
       category: "windows",
       monogram: "VW",

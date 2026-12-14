@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>うちてりあ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; height:100%; overflow:hidden; }
+  body {
+    font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+    background:#bfe6f2; color:#4a3a2e; user-select:none; -webkit-user-select:none;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  #scene { position:fixed; inset:0; touch-action:none; display:block; }
+  button { font-family:inherit; cursor:pointer; border:none; min-height:2.4rem; }
+  .hud { position:fixed; z-index:10; }
+  #topbar {
+    top:calc(10px + env(safe-area-inset-top,0px)); left:10px; right:10px;
+    display:flex; gap:8px; align-items:flex-start; pointer-events:none;
+  }
+  .pill {
+    background:rgba(255,252,246,.92); border:2px solid rgba(255,255,255,.9);
+    border-radius:999px; padding:6px 14px; font-weight:700; font-size:15px;
+    box-shadow:0 3px 10px rgba(90,60,30,.18); display:flex; align-items:center; gap:7px;
+    pointer-events:auto; white-space:nowrap;
+  }
+  .coin { width:17px; height:17px; border-radius:50%; flex:none;
+    background:radial-gradient(circle at 35% 32%, #ffe9a3, #f5b93f 70%);
+    border:2px solid #d9932a; display:inline-block; }
+  #clockPill .phase { font-size:12px; color:#a07a52; font-weight:900; }
+  #housePill { flex-direction:column; align-items:flex-start; gap:3px; border-radius:18px; padding:7px 14px 9px; }
+  #housePill .stage { font-size:14px; line-height:1.1; }
+  #progWrap { width:118px; height:8px; background:#ead9c4; border-radius:99px; overflow:hidden; }
+  #progBar { height:100%; width:0%; background:linear-gradient(90deg,#8fce6e,#57b368); border-radius:99px; transition:width .5s; }
+  #topbar .spacer { flex:1; }
+  .roundbtn {
+    width:44px; height:44px; border-radius:50%; flex:none; pointer-events:auto;
+    background:rgba(255,252,246,.94); box-shadow:0 3px 10px rgba(90,60,30,.2);
+    font-size:19px; font-weight:900; color:#7a5a3a; display:flex; align-items:center; justify-content:center;
+  }
+  .roundbtn:active { transform:scale(.94); }
+  #hint {
+    left:50%; transform:translateX(-50%); bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:rgba(74,58,46,.78); color:#fff8ec; padding:8px 18px; border-radius:999px;
+    font-size:14px; font-weight:700; text-align:center; width:max-content; max-width:92vw; pointer-events:none;
+    transition:opacity .6s; line-height:1.45;
+  }
+  #toolbar {
+    left:50%; transform:translateX(-50%);
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    display:flex; gap:8px; flex-wrap:wrap; justify-content:center; width:max-content; max-width:96vw;
+  }
+  .toolbtn {
+    background:rgba(255,252,246,.95); color:#6b4e33; font-weight:900; font-size:14.5px;
+    padding:10px 17px; border-radius:999px; box-shadow:0 4px 12px rgba(90,60,30,.22);
+    border:2px solid #fff; display:flex; align-items:center; gap:6px;
+  }
+  .toolbtn:active { transform:scale(.95); }
+  .toolbtn.primary { background:linear-gradient(180deg,#ffb35c,#f58a3c); color:#fff; border-color:#ffd9ae; }
+  .toolbtn.green { background:linear-gradient(180deg,#93d67c,#5cb56a); color:#fff; border-color:#cdeec2; }
+  .toolbtn:disabled { opacity:.45; }
+  #toast {
+    top:calc(74px + env(safe-area-inset-top,0px)); left:50%; transform:translate(-50%,-8px);
+    background:rgba(255,252,246,.96); color:#6b4e33; font-weight:900; font-size:15px;
+    padding:10px 22px; border-radius:999px; box-shadow:0 6px 18px rgba(90,60,30,.25);
+    opacity:0; pointer-events:none; transition:all .35s; text-align:center; max-width:92vw; z-index:30;
+  }
+  #toast.show { opacity:1; transform:translate(-50%,0); }
+  /* modal */
+  #modalBack {
+    position:fixed; inset:0; background:rgba(60,42,28,.45); z-index:40;
+    display:none; align-items:center; justify-content:center; padding:16px;
+    backdrop-filter:blur(3px);
+  }
+  #modalBack.open { display:flex; }
+  #modal {
+    background:#fffaf0; border-radius:26px; padding:20px 18px 16px; width:min(560px,96vw);
+    max-height:88vh; overflow-y:auto; box-shadow:0 18px 50px rgba(60,35,10,.35);
+    border:3px solid #fff;
+  }
+  #modal h2 { margin:0 0 4px; font-size:21px; text-align:center; color:#6b4e33; }
+  #modal .sub { text-align:center; color:#a07a52; font-size:13.5px; font-weight:700; margin-bottom:14px; }
+  .charGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:10px; }
+  .charCard {
+    background:#fff; border:3px solid #f0e2cd; border-radius:18px; padding:10px 4px 8px;
+    display:flex; flex-direction:column; align-items:center; gap:2px; transition:transform .12s,border-color .12s;
+  }
+  .charCard:hover { border-color:#ffb35c; transform:translateY(-2px); }
+  .charCard svg { width:62px; height:62px; }
+  .charCard .nm { font-weight:900; font-size:14px; color:#6b4e33; }
+  .charCard .cost { font-size:12.5px; font-weight:900; color:#d9932a; display:flex; align-items:center; gap:4px; }
+  .charCard:disabled { opacity:.45; }
+  .modalClose { display:block; margin:14px auto 2px; background:#ead9c4; color:#7a5a3a;
+    font-weight:900; padding:9px 30px; border-radius:999px; font-size:14.5px; }
+  /* furniture panel */
+  #furnPanel {
+    left:50%; transform:translateX(-50%);
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    width:min(680px,97vw); background:rgba(255,250,240,.96); border-radius:22px;
+    box-shadow:0 10px 30px rgba(90,60,30,.3); padding:10px 12px 12px; display:none; z-index:12;
+    border:2px solid #fff;
+  }
+  #furnPanel.open { display:block; }
+  #furnPanel .fpHead { display:flex; align-items:center; justify-content:space-between; padding:0 4px 8px; }
+  #furnPanel .fpTitle { font-weight:900; font-size:15px; color:#6b4e33; }
+  #furnGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(74px,1fr)); gap:7px; }
+  .furnBtn {
+    background:#fff; border:2.5px solid #f0e2cd; border-radius:15px; padding:7px 2px 6px;
+    display:flex; flex-direction:column; align-items:center; gap:1px; font-weight:900; color:#6b4e33;
+  }
+  .furnBtn .fi { font-size:22px; line-height:1.15; }
+  .furnBtn .fn { font-size:12.5px; }
+  .furnBtn .fc { font-size:11.5px; color:#d9932a; display:flex; align-items:center; gap:3px; }
+  .furnBtn.sel { border-color:#f58a3c; background:#fff3e2; }
+  .furnBtn:disabled { opacity:.42; }
+  #selBar {
+    left:50%; transform:translateX(-50%);
+    bottom:calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    display:none; gap:8px; align-items:center; background:rgba(255,250,240,.97);
+    padding:9px 12px; border-radius:999px; box-shadow:0 8px 24px rgba(90,60,30,.3); z-index:12;
+    font-weight:900; color:#6b4e33; max-width:97vw; flex-wrap:wrap; justify-content:center;
+  }
+  #selBar.open { display:flex; }
+  .smallbtn { background:#f3e5cf; color:#7a5a3a; font-weight:900; padding:8px 15px; border-radius:999px; font-size:13.5px; }
+  .smallbtn.danger { background:#f6d5cf; color:#a04a3c; }
+  #titleCard {
+    top:calc(64px + env(safe-area-inset-top,0px)); left:50%; transform:translateX(-50%);
+    text-align:center; pointer-events:none; z-index:9;
+  }
+  #titleCard .t1 { font-size:clamp(21px,5.5vw,38px); font-weight:900; color:#fff; white-space:nowrap;
+    text-shadow:0 2px 0 rgba(160,110,60,.55),0 5px 18px rgba(90,60,30,.4); letter-spacing:.06em; }
+  #titleCard .t2 { font-size:14px; font-weight:900; color:#fff8ec; text-shadow:0 2px 8px rgba(90,60,30,.55); margin-top:2px; }
+  #saveStatus {
+    top:calc(62px + env(safe-area-inset-top,0px)); left:10px; z-index:10;
+    font-size:12px; font-weight:900; color:#7a5a3a;
+    background:rgba(255,252,246,.85); border-radius:999px; padding:3px 11px;
+    box-shadow:0 2px 8px rgba(90,60,30,.15); pointer-events:none;
+  }
+  #saveStatus.warn { background:rgba(255,231,220,.97); color:#a04a3c; pointer-events:auto; cursor:pointer; }
+  /* save panel (inside modal) */
+  .saveNote { font-size:13px; font-weight:700; color:#8a6a4a; line-height:1.55; margin:6px 2px 10px; }
+  .saveNote.warn { color:#a04a3c; }
+  .saveBtnRow { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:8px 0; }
+  #saveText {
+    width:100%; height:96px; border:2px solid #f0e2cd; border-radius:14px;
+    padding:9px 11px; font-size:12px; font-family:ui-monospace,Menlo,Consolas,monospace;
+    color:#5a4632; background:#fff; resize:vertical;
+    user-select:text; -webkit-user-select:text;
+  }
+  .saveMsg { text-align:center; font-size:13.5px; font-weight:900; min-height:1.4em; margin:6px 0 0; }
+  .saveMsg.ok { color:#4d8a52; }
+  .saveMsg.err { color:#b04a3c; }
+  .hidden { display:none !important; }
+  @media (max-width:560px) {
+    #topbar { left:6px; right:6px; gap:3px; flex-wrap:wrap; align-items:center; }
+    #topbar .spacer { min-width:0; margin:0 -3px; }
+    .pill { font-size:12px; padding:4px 7px; gap:4px; }
+    .coin { width:13px; height:13px; }
+    #clockPill .phase { font-size:10.5px; }
+    #topbar #housePill { padding:4px 8px 5px; gap:2px; border-radius:14px; }
+    #topbar #housePill .stage { font-size:11px; }
+    .roundbtn { width:36px; height:36px; min-height:36px; font-size:15px; }
+    #progWrap { width:48px; height:6px; }
+    #saveStatus { top:calc(52px + env(safe-area-inset-top,0px)); left:6px; font-size:11px; padding:2px 9px; }
+    #titleCard { top:calc(76px + env(safe-area-inset-top,0px)); }
+    .toolbtn { font-size:13.5px; padding:9px 13px; }
+    #hint { bottom:calc(118px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); font-size:13px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div class="hud" id="topbar">
+  <div class="pill" id="pointsPill"><span class="coin"></span><span id="pointsVal">140</span></div>
+  <div class="pill hidden" id="clockPill"><span class="phase" id="phaseVal">朝</span><span id="clockVal">8:00</span></div>
+  <div class="pill hidden" id="housePill">
+    <span class="stage" id="stageVal">テント</span>
+    <div id="progWrap"><div id="progBar"></div></div>
+  </div>
+  <div class="spacer"></div>
+  <button class="roundbtn hidden" id="speedBtn" title="時間の速さ">×1</button>
+  <button class="roundbtn" id="saveBtn" title="セーブ">💾</button>
+  <button class="roundbtn" id="soundBtn" title="音">♪</button>
+</div>
+<div class="hud hidden" id="saveStatus"></div>
+
+<div class="hud" id="titleCard">
+  <div class="t1">うちてりあ</div>
+  <div class="t2">島のどこにテントを置きますか？</div>
+</div>
+
+<div class="hud" id="toast"></div>
+<div class="hud" id="hint">島を読み込んでいます…</div>
+<div class="hud" id="toolbar"></div>
+
+<div class="hud" id="furnPanel">
+  <div class="fpHead">
+    <span class="fpTitle">家具をえらんで、置きたい場所をタップ</span>
+    <button class="smallbtn" id="furnClose">とじる</button>
+  </div>
+  <div id="furnGrid"></div>
+</div>
+
+<div class="hud" id="selBar"></div>
+
+<div id="modalBack"><div id="modal"></div></div>
+
+<script>
+window.__gameStarted=false;
+window.__showBootProblem=function(msg){
+  var hint=document.getElementById("hint");
+  if(hint){ hint.textContent=msg; hint.style.opacity="1"; }
+  var bar=document.getElementById("toolbar");
+  if(bar && !bar.querySelector("[data-reload]")){
+    var b=document.createElement("button");
+    b.className="toolbtn primary"; b.setAttribute("data-reload","1");
+    b.textContent="もう一度読み込む";
+    b.onclick=function(){ location.reload(); };
+    bar.appendChild(b);
+  }
+};
+window.addEventListener("error",function(){
+  if(!window.__gameStarted)
+    window.__showBootProblem("読み込みで問題が起きました。もう一度読み込んでみてください");
+});
+setTimeout(function(){
+  if(!window.__gameStarted)
+    window.__showBootProblem("読み込みに時間がかかっています。通信を確認してもう一度読み込んでみてください");
+},15000);
+</script>
+<script src="vendor/three.min.js"></script>
+<script src="src/terrain-gen.js"></script>
+<script src="src/save-util.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
