@@ -22,6 +22,7 @@ function fbm(x,y){return vnoise(x,y)*0.6+vnoise(x*2.3,y*2.3)*0.28+vnoise(x*5.1,y
 
 /* ============ game state & definitions ============ */
 const STAGES = UchiteriaHouse.STAGES;
+const getAtriumConfig = UchiteriaHouse.getAtriumConfig;
 const floorBaseY = UchiteriaHouse.floorBaseY;
 const floorHeightAt = UchiteriaHouse.floorHeightAt;
 const totalInteriorHeight = UchiteriaHouse.totalInteriorHeight;
@@ -855,7 +856,7 @@ function buildInterior(){
   inSun.target.position.set(0, totalH*0.45, 0);
   inSun.shadow.camera.left=-halfW; inSun.shadow.camera.right=halfW;
   inSun.shadow.camera.top=halfH; inSun.shadow.camera.bottom=-halfH;
-  inSun.shadow.camera.far=Math.max(70, w+totalH+45);
+  inSun.shadow.camera.far=Math.max(100, w+totalH+55);
   inSun.shadow.camera.updateProjectionMatrix();
 
   // Build snap grid overlay (shown only during furniture place/move mode)
@@ -871,21 +872,32 @@ function buildGridOverlay(){
   if(gridOverlay && gridOverlay.parent) gridOverlay.parent.remove(gridOverlay);
   gridOverlay=new THREE.Group();
   const {w, d, floors}=interiorDims();
+  const atr=getAtriumConfig(G.stage);
   const step=0.5; // crisp 0.5 visual grid (snapping supports finer 0.25)
   const lineMat=new THREE.LineBasicMaterial({color:0xfff4d6, transparent:true, opacity:0.26});
   const majorMat=new THREE.LineBasicMaterial({color:0xffd27a, transparent:true, opacity:0.42});
   for(let f=0;f<floors;f++){
     const y=floorBaseY(G.stage, f)+0.032;
+    const cutout=!!(atr && f>=1 && f<=atr.topFloor);
     const ptsMinor=[], ptsMajor=[];
     const xStart=Math.ceil((-w/2)/step)*step;
     for(let x=xStart; x<=w/2+0.001; x+=step){
       const arr=(Math.abs(x%1)<0.01)?ptsMajor:ptsMinor;
-      arr.push(x,y,-d/2, x,y,d/2);
+      if(cutout && Math.abs(x)<atr.halfW-0.02){
+        arr.push(x,y,-d/2, x,y,-d/2+atr.galleryD);
+      }else{
+        arr.push(x,y,-d/2, x,y,d/2);
+      }
     }
     const zStart=Math.ceil((-d/2)/step)*step;
     for(let z=zStart; z<=d/2+0.001; z+=step){
       const arr=(Math.abs(z%1)<0.01)?ptsMajor:ptsMinor;
-      arr.push(-w/2,y,z, w/2,y,z);
+      if(cutout && z>-d/2+atr.galleryD+0.02){
+        arr.push(-w/2,y,z, -atr.halfW,y,z);
+        arr.push(atr.halfW,y,z, w/2,y,z);
+      }else{
+        arr.push(-w/2,y,z, w/2,y,z);
+      }
     }
     if(ptsMinor.length){
       const g1=new THREE.BufferGeometry();
@@ -930,10 +942,31 @@ function clampFurniturePos(type, x, z, floor, rot){
   const {w,d}=interiorDims();
   const dim=effFurnDims(furnDef(type), rot);
   const pad=0.04;
-  return {
-    x: clamp(x, -w/2+dim.w/2+pad, w/2-dim.w/2-pad),
-    z: clamp(z, -d/2+dim.d/2+pad, d/2-dim.d/2-0.12),
-  };
+  let cx=clamp(x, -w/2+dim.w/2+pad, w/2-dim.w/2-pad);
+  let cz=clamp(z, -d/2+dim.d/2+pad, d/2-dim.d/2-0.12);
+  // Prevent placing furniture floating over the open multi-story atrium cutout!
+  const atr=getAtriumConfig(G.stage);
+  if(atr && (floor||0)>=1 && (floor||0)<=atr.topFloor){
+    const railPad=0.22;
+    const holeHalfX=atr.halfW+railPad;
+    const holeMinZ=-d/2+atr.galleryD-railPad;
+    const overlapsX=Math.abs(cx) < holeHalfX + dim.w/2;
+    const overlapsZ=(cz + dim.d/2) > holeMinZ;
+    if(overlapsX && overlapsZ){
+      const leftSafe = -holeHalfX - dim.w/2;
+      const rightSafe = holeHalfX + dim.w/2;
+      const backSafe = holeMinZ - dim.d/2;
+      const cands=[];
+      if(leftSafe >= -w/2+dim.w/2+pad) cands.push({x:leftSafe, z:cz, dist:Math.abs(cx-leftSafe)});
+      if(rightSafe <= w/2-dim.w/2-pad) cands.push({x:rightSafe, z:cz, dist:Math.abs(cx-rightSafe)});
+      if(backSafe >= -d/2+dim.d/2+pad) cands.push({x:cx, z:backSafe, dist:Math.abs(cz-backSafe)});
+      if(cands.length){
+        cands.sort((a,b)=>a.dist-b.dist);
+        cx=cands[0].x; cz=cands[0].z;
+      }
+    }
+  }
+  return { x:cx, z:cz };
 }
 function snapFurniturePos(type, rawX, rawZ, floor, rot, excludeFid){
   const def=furnDef(type);
@@ -1158,37 +1191,58 @@ function freeFurn(type,r){
 }
 function indoorDoor(){
   const {w,d}=interiorDims();
-  const dx=G.stage>=6?(-w/2+1.45):(-w/2+0.95);
-  return {x:dx, z:-d/2+0.95, floor:0};
+  const atr=getAtriumConfig(G.stage);
+  const dx=atr?(-w/2+2.1):(-w/2+1.05);
+  return {x:dx, z:-d/2+1.05, floor:0};
 }
-function appendFloorSteps(q, fromFloor, toFloor){
+function appendSameFloorWalk(q, fromX, toX, toZ, floor){
+  const {d}=interiorDims();
+  const atr=getAtriumConfig(G.stage);
+  if(atr && floor>=1 && floor<=atr.topFloor){
+    // Cross multi-story atrium via the back gallery balcony so residents never walk on air!
+    const needCross = (fromX < -atr.halfW+0.5 && toX > -atr.halfW+0.5) ||
+                      (fromX > atr.halfW-0.5 && toX < atr.halfW-0.5) ||
+                      (Math.abs(fromX) < atr.halfW && Math.abs(toX) >= atr.halfW);
+    const galZ = -d/2 + atr.galleryD*0.55;
+    if(needCross){
+      q.push({zone:"in", x:fromX, z:galZ, floor});
+      q.push({zone:"in", x:toX, z:galZ, floor});
+      return;
+    }
+  }
+  if(Math.abs(fromX-toX)>3.2){
+    q.push({zone:"in", x:toX, z:Math.max(toZ, d*0.24), floor});
+  }
+}
+function appendFloorSteps(q, fromFloor, toFloor, curX){
   let f=fromFloor;
+  let xNow=curX;
   while(f!==toFloor){
     const nextF=f<toFloor?f+1:f-1;
     const pts=getStairPoints(G.stage, f, nextF);
     const startPt=f<nextF?pts.low:pts.high;
     const endPt=f<nextF?pts.high:pts.low;
+    appendSameFloorWalk(q, xNow, startPt.x, startPt.z, f);
     q.push({zone:"in", x:startPt.x, z:startPt.z, floor:f});
     q.push({zone:"in", x:endPt.x, z:endPt.z, floor:nextF, stair:true, fromFloor:f});
+    xNow=endPt.x;
     f=nextF;
   }
+  return xNow;
 }
 function pathIndoors(r, tx, tz, tfloor){
   const q=[];
   const maxFl=STAGES[G.stage].floors-1;
   const targetF=clamp(tfloor||0, 0, maxFl);
+  let startX=r.indoors?r.x:indoorDoor().x;
   if(!r.indoors){
     const door=doorWorldPos();
     q.push({zone:"out",x:door.x,z:door.z});
     q.push({zone:"in",...indoorDoor(), teleport:true});
   }
   const curFloor=r.indoors?clamp(r.floor||0,0,maxFl):0;
-  if(targetF!==curFloor) appendFloorSteps(q, curFloor, targetF);
-  // Route through open front walkway so residents naturally pass around partition walls
-  const {d}=interiorDims();
-  if(Math.abs((r.indoors?r.x:indoorDoor().x)-tx)>3.0){
-    q.push({zone:"in", x:tx, z:Math.max(tz, d*0.24), floor:targetF});
-  }
+  if(targetF!==curFloor) startX=appendFloorSteps(q, curFloor, targetF, startX);
+  appendSameFloorWalk(q, startX, tx, tz, targetF);
   q.push({zone:"in",x:tx,z:tz,floor:targetF});
   return q;
 }
@@ -1196,8 +1250,11 @@ function pathOutdoors(r, tx, tz){
   const q=[];
   if(r.indoors){
     const curFloor=r.floor||0;
-    if(curFloor!==0) appendFloorSteps(q, curFloor, 0);
-    q.push({zone:"in",...indoorDoor()});
+    let xNow=r.x;
+    if(curFloor!==0) xNow=appendFloorSteps(q, curFloor, 0, xNow);
+    const idoor=indoorDoor();
+    appendSameFloorWalk(q, xNow, idoor.x, idoor.z, 0);
+    q.push({zone:"in",...idoor});
     const door=doorWorldPos();
     q.push({zone:"out",x:door.x,z:door.z,teleport:true});
   }
@@ -1484,28 +1541,65 @@ function updatePets(dt){
   });
 }
 
-/* beast */
+/* beast (never enters moats, rivers, lakes, sea, or walled/fenced grounds!) */
 let beast=null;
+function beastSafeOuterRadius(){
+  const siteR=STAGES[G.stage].siteR;
+  if(island && island.hasMoat) return siteR+4.2; // stay strictly outside moat + bank
+  if(G.stage>=2) return siteR+1.3;               // stay outside fences / block walls / stone walls
+  return 0;                                      // tent & cabin have no enclosure yet
+}
+function beastCellBlocked(x,z,ignoreEnclosure){
+  if(heightAt(x,z)<0.32) return true;
+  if(waterTypeAt(x,z)!==0) return true;
+  // Also check 0.75-unit margin around water so beast never dips toes into moat/river
+  if(waterTypeAt(x+0.75,z)!==0 || waterTypeAt(x-0.75,z)!==0 ||
+     waterTypeAt(x,z+0.75)!==0 || waterTypeAt(x,z-0.75)!==0) return true;
+  if(!ignoreEnclosure && G.home){
+    const minR=beastSafeOuterRadius();
+    if(minR>0 && Math.hypot(x-G.home.x, z-G.home.z)<minR) return true;
+  }
+  return false;
+}
+function pickBeastLandTarget(minR, maxR){
+  for(let tries=0; tries<28; tries++){
+    const a=rand(0,Math.PI*2), rr=rand(minR, maxR);
+    const x=G.home.x+Math.cos(a)*rr, z=G.home.z+Math.sin(a)*rr;
+    if(!beastCellBlocked(x,z,false)) return {x,z};
+  }
+  return null;
+}
 function updateBeast(dt){
   const h=hourNow();
   const nightTime=h>=21.2||h<5.4;
   const siteR=STAGES[G.stage].siteR;
+  const outerMin=Math.max(siteR+5.4, beastSafeOuterRadius()+1.5);
   if(nightTime && !beast && G.mode==="play" && G.residents.length){
-    const spots=island.treeSpots.filter(s=>Math.hypot(s.x-G.home.x,s.z-G.home.z)>Math.max(18,siteR+4));
-    const s=spots.length?pick(spots):{x:G.home.x+siteR+8,z:G.home.z};
-    beast={mesh:buildBeast(),x:s.x,z:s.z,ry:0,state:"prowl",timer:0,phase:rand(0,6)};
-    scene.add(beast.mesh);
-    if(G.view==="out") toast("森から猛獣がやってきた…");
-    growl();
+    const spots=island.treeSpots.filter(s=>
+      Math.hypot(s.x-G.home.x,s.z-G.home.z)>outerMin+2 && !beastCellBlocked(s.x,s.z,false));
+    const s=spots.length?pick(spots):pickBeastLandTarget(outerMin+2, outerMin+12);
+    if(s){
+      beast={mesh:buildBeast(),x:s.x,z:s.z,ry:0,state:"prowl",timer:0,phase:rand(0,6)};
+      scene.add(beast.mesh);
+      if(G.view==="out") toast("森から猛獣がやってきた…");
+      growl();
+    }
   }
   if(!beast) return;
   if(!nightTime) beast.state="flee";
-  const prey=G.residents.find(r=>!r.indoors && r.act!=="down");
+  // If stage grew or moat appeared under beast, push it safely outside
+  if(beastCellBlocked(beast.x, beast.z, false)){
+    const safe=pickBeastLandTarget(outerMin+1, outerMin+10);
+    if(safe){ beast.x=safe.x; beast.z=safe.z; }
+    else { scene.remove(beast.mesh); beast=null; return; }
+  }
+  // Only chase outdoor residents who are reachable outside the moat/enclosure
+  const prey=G.residents.find(r=>!r.indoors && r.act!=="down" && !beastCellBlocked(r.x, r.z, G.stage<2));
   let tx,tz,sp=2.0;
   if(beast.state==="flee"){
     const a=Math.atan2(beast.z-G.home.z,beast.x-G.home.x);
-    tx=G.home.x+Math.cos(a)*(siteR+20); tz=G.home.z+Math.sin(a)*(siteR+20); sp=4.2;
-    if(Math.hypot(beast.x-G.home.x,beast.z-G.home.z)>siteR+16){
+    tx=G.home.x+Math.cos(a)*(outerMin+18); tz=G.home.z+Math.sin(a)*(outerMin+18); sp=4.2;
+    if(Math.hypot(beast.x-G.home.x,beast.z-G.home.z)>outerMin+14){
       scene.remove(beast.mesh); beast=null; return;
     }
   }else if(prey && h>=21){
@@ -1521,19 +1615,41 @@ function updateBeast(dt){
     }
   }else{
     beast.timer-=dt;
-    if(beast.timer<=0 || beast.tx===undefined){
-      beast.timer=rand(3,6);
-      const a=rand(0,Math.PI*2), rr=rand(siteR+2, siteR+8);
-      beast.tx=G.home.x+Math.cos(a)*rr; beast.tz=G.home.z+Math.sin(a)*rr;
-      if(heightAt(beast.tx,beast.tz)<0.25){ beast.tx=G.home.x+siteR+3; beast.tz=G.home.z+4; }
+    if(beast.timer<=0 || beast.tx===undefined || beastCellBlocked(beast.tx,beast.tz,false)){
+      beast.timer=rand(3.5,6.5);
+      const pt=pickBeastLandTarget(outerMin, outerMin+9);
+      if(pt){ beast.tx=pt.x; beast.tz=pt.z; }
     }
-    tx=beast.tx; tz=beast.tz; sp=1.9;
+    tx=beast.tx!==undefined?beast.tx:beast.x;
+    tz=beast.tz!==undefined?beast.tz:beast.z;
+    sp=1.9;
   }
   const dx=tx-beast.x, dz=tz-beast.z, dist=Math.hypot(dx,dz);
   if(dist>0.2){
-    beast.x+=dx/dist*sp*dt; beast.z+=dz/dist*sp*dt;
-    beast.ry=lerpAngle(beast.ry,Math.atan2(dx,dz),Math.min(1,dt*5));
-    beast.walkPhase=(beast.walkPhase||0)+dt*8;
+    const step=sp*dt;
+    const baseAng=Math.atan2(dx,dz);
+    // Try direct step, then steer around moat/water/walls if blocked
+    const angles=[0, 0.75, -0.75, 1.45, -1.45];
+    let moved=false;
+    for(let i=0;i<angles.length;i++){
+      const ang=baseAng+angles[i];
+      const nx=beast.x+Math.sin(ang)*step;
+      const nz=beast.z+Math.cos(ang)*step;
+      const blocked=beast.state==="flee"
+        ? (waterTypeAt(nx,nz)!==0 || heightAt(nx,nz)<0.25)
+        : beastCellBlocked(nx,nz,false);
+      if(!blocked){
+        beast.x=nx; beast.z=nz;
+        beast.ry=lerpAngle(beast.ry, ang, Math.min(1,dt*5));
+        beast.walkPhase=(beast.walkPhase||0)+dt*8;
+        moved=true;
+        break;
+      }
+    }
+    if(!moved){
+      if(beast.state==="flee"){ scene.remove(beast.mesh); beast=null; return; }
+      beast.timer=0; // pick a new clear target next frame
+    }
   }
   beast.mesh.position.set(beast.x,heightAt(beast.x,beast.z)+Math.abs(Math.sin(beast.walkPhase||0))*0.07,beast.z);
   beast.mesh.rotation.y=beast.ry;
@@ -1597,15 +1713,16 @@ function focusInteriorFloor(mode){
   const {w, totalH}=interiorDims();
   const tanHalf=Math.tan(camera.fov*Math.PI/360);
   if(mode==="all"){
-    const fitW=(w*0.55+2.2)/(tanHalf*camera.aspect);
-    const fitH=(totalH*0.64+2.8)/tanHalf;
-    const dist=clamp(Math.max(fitW, fitH, 13), 12, 72);
-    animateCam({inPanX:0, inPanY:totalH*0.48, inDist:dist, inTheta:0, inPhi:1.42}, 0.55);
+    const fitW=(w*0.54+2.5)/(tanHalf*camera.aspect);
+    const fitH=(totalH*0.65+3.2)/tanHalf;
+    const dist=clamp(Math.max(fitW, fitH, 13), 12, 108);
+    animateCam({inPanX:0, inPanY:totalH*0.48, inDist:dist, inTheta:0, inPhi:1.43}, 0.55);
   }else{
     const f=Number(mode)||0;
-    const fy=floorBaseY(G.stage, f) + floorHeightAt(G.stage, f)*0.48;
-    const roomZoom=clamp(Math.min(w*0.72, 20), 11, 24);
-    animateCam({inPanY:fy, inDist:roomZoom, inPhi:1.36}, 0.45);
+    const fh=floorHeightAt(G.stage, f);
+    const fy=floorBaseY(G.stage, f) + fh*0.48;
+    const roomZoom=clamp(Math.max(fh*2.8, Math.min(w*0.55, 26)), 11, 28);
+    animateCam({inPanY:fy, inDist:roomZoom, inPhi:1.38}, 0.45);
   }
   refreshInControls();
 }
@@ -1755,7 +1872,7 @@ canvas.addEventListener("pointermove",e=>{
     const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
     if(pinchDist>0){
       const ratio=pinchDist/d;
-      if(G.view==="in") cam.inDist=clamp(cam.inDist*ratio, 6, 72);
+      if(G.view==="in") cam.inDist=clamp(cam.inDist*ratio, 6, 112);
       else cam.dist=clamp(cam.dist*ratio, 10, 300);
     }
     pinchDist=d;
@@ -1792,7 +1909,7 @@ canvas.addEventListener("pointercancel",e=>pointers.delete(e.pointerId));
 canvas.addEventListener("wheel",e=>{
   e.preventDefault();
   const f=e.deltaY>0?1.1:0.9;
-  if(G.view==="in") cam.inDist=clamp(cam.inDist*f, 6, 72);
+  if(G.view==="in") cam.inDist=clamp(cam.inDist*f, 6, 112);
   else cam.dist=clamp(cam.dist*f, 10, 300);
 },{passive:false});
 
@@ -1974,13 +2091,13 @@ function confirmTent(){
 function enterHouse(){
   G.view="in"; placingFurn=null; movingFid=null; selectFurniture(null);
   $("furnPanel").classList.remove("open");
-  cam.inTheta=0; cam.inPhi=1.42; cam.inPanX=0;
+  cam.inTheta=0; cam.inPhi=1.43; cam.inPanX=0;
   const {w, totalH}=interiorDims();
   cam.inPanY=totalH*0.48;
   const tanHalf=Math.tan(camera.fov*Math.PI/360);
-  const fitW=(w*0.55+2.2)/(tanHalf*camera.aspect);
-  const fitH=(totalH*0.64+2.8)/tanHalf;
-  cam.inDist=clamp(Math.max(fitW, fitH, 13), 12, 72);
+  const fitW=(w*0.54+2.5)/(tanHalf*camera.aspect);
+  const fitH=(totalH*0.65+3.2)/tanHalf;
+  cam.inDist=clamp(Math.max(fitW, fitH, 13), 12, 108);
   cam.inFocusFloor="all";
   syncGridOverlay();
   refreshToolbar();

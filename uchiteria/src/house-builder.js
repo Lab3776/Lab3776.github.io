@@ -10,17 +10,26 @@
   "use strict";
 
   var STAGES = [
-    { id:0, name:"テント",       need:6,   w:5.0,  d:4.2,  floors:1, floorH:[2.7],           siteR:4.6,  extW:3.4,  extD:2.6, extZOff:0.0,  gateZ:4.0 },
-    { id:1, name:"小屋",         need:10,  w:6.8,  d:4.8,  floors:1, floorH:[2.8],           siteR:5.8,  extW:4.8,  extD:3.6, extZOff:-0.4, gateZ:4.8 },
-    { id:2, name:"平屋のおうち", need:14,  w:9.2,  d:5.8,  floors:1, floorH:[3.0],           siteR:7.8,  extW:6.4,  extD:4.4, extZOff:-0.8, gateZ:6.4 },
-    { id:3, name:"広い平屋",     need:18,  w:12.4, d:6.8,  floors:1, floorH:[3.0],           siteR:9.8,  extW:8.8,  extD:5.0, extZOff:-1.2, gateZ:8.2 },
-    { id:4, name:"二階建て",     need:24,  w:11.6, d:6.8,  floors:2, floorH:[3.0, 2.9],      siteR:10.6, extW:7.6,  extD:5.0, extZOff:-1.6, gateZ:9.0 },
-    { id:5, name:"広い二階建て", need:30,  w:14.6, d:7.6,  floors:2, floorH:[3.1, 3.0],      siteR:12.4, extW:9.6,  extD:5.6, extZOff:-2.2, gateZ:10.6 },
-    { id:6, name:"お屋敷",       need:38,  w:18.4, d:8.8,  floors:2, floorH:[3.6, 3.3],      siteR:15.0, extW:11.6, extD:6.0, extZOff:-4.0, gateZ:13.0 },
-    { id:7, name:"大邸宅",       need:48,  w:22.0, d:9.6,  floors:2, floorH:[4.0, 3.5],      siteR:17.5, extW:13.8, extD:6.6, extZOff:-5.2, gateZ:15.2 },
-    { id:8, name:"小さなお城",   need:60,  w:26.0, d:10.4, floors:3, floorH:[4.4, 3.6, 3.4], siteR:19.8, extW:15.2, extD:7.4, extZOff:-6.0, gateZ:17.2 },
-    { id:9, name:"お城",         need:999, w:32.0, d:11.6, floors:3, floorH:[5.2, 4.0, 3.8], siteR:22.0, extW:17.2, extD:8.6, extZOff:-7.0, gateZ:19.5 }
+    { id:0, name:"テント",       need:6,   w:5.2,  d:4.4,  floors:1, floorH:[2.8],           siteR:4.6,  extW:3.4,  extD:2.6, extZOff:0.0,  gateZ:4.0 },
+    { id:1, name:"小屋",         need:10,  w:7.2,  d:5.2,  floors:1, floorH:[3.0],           siteR:5.8,  extW:4.8,  extD:3.6, extZOff:-0.4, gateZ:4.8 },
+    { id:2, name:"平屋のおうち", need:14,  w:10.4, d:6.4,  floors:1, floorH:[3.2],           siteR:7.8,  extW:6.4,  extD:4.4, extZOff:-0.8, gateZ:6.4 },
+    { id:3, name:"広い平屋",     need:18,  w:14.4, d:7.6,  floors:1, floorH:[3.3],           siteR:9.8,  extW:8.8,  extD:5.0, extZOff:-1.2, gateZ:8.2 },
+    { id:4, name:"二階建て",     need:24,  w:13.2, d:7.6,  floors:2, floorH:[3.3, 3.1],      siteR:10.6, extW:7.6,  extD:5.0, extZOff:-1.6, gateZ:9.0 },
+    { id:5, name:"広い二階建て", need:30,  w:17.2, d:8.6,  floors:2, floorH:[3.4, 3.2],      siteR:12.4, extW:9.6,  extD:5.6, extZOff:-2.2, gateZ:10.6 },
+    { id:6, name:"お屋敷",       need:38,  w:22.8, d:10.2, floors:2, floorH:[4.2, 3.8],      siteR:15.0, extW:11.6, extD:6.0, extZOff:-4.0, gateZ:13.0 },
+    { id:7, name:"大邸宅",       need:48,  w:28.0, d:11.4, floors:2, floorH:[4.8, 4.2],      siteR:17.5, extW:13.8, extD:6.6, extZOff:-5.2, gateZ:15.2 },
+    { id:8, name:"小さなお城",   need:60,  w:36.0, d:13.0, floors:3, floorH:[5.6, 4.6, 4.4], siteR:19.8, extW:15.2, extD:7.4, extZOff:-6.0, gateZ:17.2 },
+    { id:9, name:"お城",         need:999, w:48.0, d:15.6, floors:3, floorH:[6.8, 5.4, 5.2], siteR:22.0, extW:17.2, extD:8.6, extZOff:-7.0, gateZ:19.5 }
   ];
+
+  /* 吹き抜けアトリウム設定（お屋敷・大邸宅は1〜2Fぶち抜き、城は1〜3Fぶち抜き！） */
+  function getAtriumConfig(stageIdx) {
+    if (stageIdx < 6) return null;
+    if (stageIdx === 6) return { halfW: 3.4, galleryD: 2.3, topFloor: 1 };
+    if (stageIdx === 7) return { halfW: 4.4, galleryD: 2.5, topFloor: 1 };
+    if (stageIdx === 8) return { halfW: 5.4, galleryD: 2.7, topFloor: 2 };
+    return { halfW: 7.0, galleryD: 3.0, topFloor: 2 };
+  }
 
   function floorBaseY(stageIdx, floor) {
     var st = STAGES[stageIdx] || STAGES[0];
@@ -42,47 +51,48 @@
   /* 各段階・各階の間仕切りX座標（ドールハウス断面で奥側を仕切り、手前は開いて通行・視認性を両立） */
   function getRoomPartitions(stageIdx, floor) {
     if (stageIdx <= 1) return [];
-    if (stageIdx === 2) return floor === 0 ? [1.4] : [];
-    if (stageIdx === 3) return floor === 0 ? [-1.8, 2.4] : [];
-    if (stageIdx === 4) return floor === 0 ? [-1.8] : [0.0];
-    if (stageIdx === 5) return floor === 0 ? [-2.6, 2.4] : [-2.4, 2.4];
-    if (stageIdx === 6) return floor === 0 ? [-3.8, 3.8] : [-4.6, 0.0, 4.6];
-    if (stageIdx === 7) return floor === 0 ? [-4.8, 4.8] : [-5.5, 0.0, 5.5];
+    if (stageIdx === 2) return floor === 0 ? [1.6] : [];
+    if (stageIdx === 3) return floor === 0 ? [-2.2, 2.8] : [];
+    if (stageIdx === 4) return floor === 0 ? [-2.0] : [0.0];
+    if (stageIdx === 5) return floor === 0 ? [-3.0, 2.8] : [-2.8, 2.8];
+    if (stageIdx === 6) return floor === 0 ? [-3.6, 3.6] : [-7.5, 7.5];
+    if (stageIdx === 7) return floor === 0 ? [-4.6, 4.6] : [-9.2, 9.2];
     if (stageIdx === 8) {
-      if (floor === 0) return [-5.8, 5.8];
-      if (floor === 1) return [-6.5, 0.0, 6.5];
-      return [-6.2, 6.2];
+      if (floor === 0) return [-5.6, 5.6];
+      if (floor === 1) return [-11.8, 11.8];
+      return [-11.8, 11.8];
     }
-    // stage 9: お城 (w=32)
-    if (floor === 0) return [-7.6, 7.6];
-    if (floor === 1) return [-8.4, -2.8, 2.8, 8.4];
-    return [-8.2, 8.2];
+    // stage 9: お城 (w=48, 中央 -7..+7 が 1F〜3F ぶち抜き大エントランス！)
+    if (floor === 0) return [-7.2, 7.2];
+    if (floor === 1) return [-15.5, 15.5];
+    return [-15.5, 15.5];
   }
 
   /* 階段ウェイポイント（0<->1, 1<->2 の多層対応） */
   function getStairPoints(stageIdx, fromFloor, toFloor) {
     var st = STAGES[stageIdx] || STAGES[0];
     var w = st.w, d = st.d;
-    if (stageIdx >= 6 && Math.min(fromFloor, toFloor) === 0) {
-      // お屋敷〜お城: 中央大階段
+    var atr = getAtriumConfig(stageIdx);
+    if (atr && Math.min(fromFloor, toFloor) === 0) {
+      // お屋敷〜お城: 中央ぶち抜きエントランスの大階段 -> 2F奥回廊へ
       return {
-        low: { x: 0, z: -d / 2 + 2.8, floor: 0 },
-        high: { x: 0, z: -d / 2 + 1.3, floor: 1 }
+        low: { x: 0, z: -d / 2 + atr.galleryD + 2.4, floor: 0 },
+        high: { x: 0, z: -d / 2 + atr.galleryD * 0.55, floor: 1 }
       };
     }
     if (Math.min(fromFloor, toFloor) === 1) {
-      // 2F <-> 3F: 右寄り石階段
-      var sx2 = w / 2 - 2.0;
+      // 2F <-> 3F: 右翼の石造階段
+      var sx2 = w / 2 - 2.4;
       return {
-        low: { x: sx2, z: d / 2 - 1.4, floor: 1 },
-        high: { x: sx2, z: -d / 2 + 1.5, floor: 2 }
+        low: { x: sx2, z: d / 2 - 1.8, floor: 1 },
+        high: { x: sx2, z: -d / 2 + 1.8, floor: 2 }
       };
     }
     // 一般二階建て: 右端木階段
-    var sx = w / 2 - 1.0;
+    var sx = w / 2 - 1.1;
     return {
-      low: { x: sx, z: d / 2 - 1.0, floor: 0 },
-      high: { x: sx, z: -d / 2 + 1.2, floor: 1 }
+      low: { x: sx, z: d / 2 - 1.2, floor: 0 },
+      high: { x: sx, z: -d / 2 + 1.3, floor: 1 }
     };
   }
 
@@ -975,12 +985,13 @@
       var ceilingLights = [];
 
       var totalH = totalInteriorHeight(stIdx);
+      var atr = getAtriumConfig(stIdx);
 
       // Base diorama platform under the dollhouse
       var basePlatMat = stIdx >= 8
-        ? gfx.getTexMat("stoneWall", { color: 0xded6c6, rx: 6, ry: 1, rough: 0.85 })
+        ? gfx.getTexMat("stoneWall", { color: 0xded6c6, rx: Math.max(6, Math.round(w * 0.25)), ry: 1, rough: 0.85 })
         : gfx.getTexMat("grassDetail", { color: 0x629652, rx: 6, ry: 6, rough: 0.94 });
-      addMesh(new THREE.BoxGeometry(w + 2.6, 0.75, d + 2.4), basePlatMat, 0, -0.46, 0, inGroup, false, true);
+      addMesh(new THREE.BoxGeometry(w + 3.0, 0.85, d + 2.8), basePlatMat, 0, -0.52, 0, inGroup, false, true);
 
       var woodFloorMat = gfx.getTexMat("woodFloor", {
         color: 0xffffff, rx: Math.max(2, Math.round(w / 2.6)), ry: Math.max(2, Math.round(d / 2.6)),
@@ -994,6 +1005,7 @@
       var trimMat = mat(0xfdf9f2, 0.68);
       var goldMat = mat(0xecc25c, 0.25);
       var woodTrimMat = mat(0xb88b5b, 0.76);
+      var stonePillarMat = gfx.getTexMat("stoneWall", { color: 0xf4eee2, rx: 1, ry: 5, rough: 0.72, bump: "stoneWallBump", bumpScale: 0.025 });
 
       var wpKeysByStage = [
         ["plaster"],
@@ -1025,100 +1037,162 @@
         map: gfx.textures.roomAO, transparent: true, depthWrite: false, opacity: 0.75, side: THREE.DoubleSide
       });
 
+      function addFloorHit(hx, hy, hz, hw, hd, floorIdx) {
+        var hit = new THREE.Mesh(new THREE.BoxGeometry(hw, 0.14, hd), new THREE.MeshBasicMaterial({ visible: false }));
+        hit.position.set(hx, hy + 0.02, hz);
+        hit.userData.floor = floorIdx;
+        inGroup.add(hit);
+        inFloors.push(hit);
+      }
+
+      var balusterPosts = [];
+
       for (var f = 0; f < floors; f++) {
         var y = floorBaseY(stIdx, f);
         var fh = floorHeightAt(stIdx, f);
+        var hasAtriumCutout = !!(atr && f >= 1 && f <= atr.topFloor);
         var wpKeys = wpKeysByStage[stIdx];
         var wpCols = wpColorsByStage[stIdx];
         var wpKey = wpKeys[f % wpKeys.length];
         var wpCol = wpCols[f % wpCols.length];
 
         var wallMat = gfx.getTexMat(wpKey, {
-          color: wpCol, rx: Math.max(2, Math.round(w / 2.8)), ry: Math.max(1, Math.round(fh / 2.6)),
+          color: wpCol, rx: Math.max(2, Math.round(w / 3.0)), ry: Math.max(1, Math.round(fh / 2.8)),
           rough: 0.86, bump: wpKey === "woodSiding" ? "woodSidingBump" : "plasterBump", bumpScale: 0.015
         });
 
-        // ---- Floor slab ----
+        // ---- Floor slab (U-shaped with open central atrium on upper floors of Mansion/Castle!) ----
         var useMarble = (stIdx >= 6 && f === 0) || (stIdx >= 8 && f === 2);
         var flMat = useMarble ? marbleFloorMat : woodFloorMat;
-        var flSlab = tbox(w, 0.22, d, flMat, 0, y - 0.11, 0, inGroup, false, true);
+        var slabT = 0.24;
+        if (hasAtriumCutout) {
+          var wingW = w / 2 - atr.halfW;
+          var wingCX = atr.halfW + wingW / 2;
+          // Left & right wing slabs
+          [-1, 1].forEach(function (side) {
+            tbox(wingW, slabT, d, flMat, side * wingCX, y - slabT / 2, 0, inGroup, false, true);
+            tbox(wingW + 0.18, slabT + 0.02, 0.16, trimMat, side * wingCX, y - slabT / 2, d / 2 + 0.08, inGroup, false, false);
+            addFloorHit(side * wingCX, y, 0, wingW, d, f);
+          });
+          // Back gallery walkway connecting left & right wings across the atrium
+          var galW = atr.halfW * 2;
+          var galZ = -d / 2 + atr.galleryD / 2;
+          tbox(galW, slabT, atr.galleryD, useMarble ? marbleFloorMat : marbleFloorMat, 0, y - slabT / 2, galZ, inGroup, false, true);
+          tbox(galW, slabT + 0.04, 0.16, trimMat, 0, y - slabT / 2, -d / 2 + atr.galleryD + 0.04, inGroup, false, false);
+          if (stIdx >= 8) {
+            // Red royal runner along upper atrium gallery
+            tbox(galW + 1.2, 0.025, Math.min(1.5, atr.galleryD * 0.55), carpetMat, 0, y + 0.015, galZ, inGroup, false, true);
+          }
+          addFloorHit(0, y, galZ, galW, atr.galleryD, f);
 
-        // Royal red carpet runner on Castle 1F Grand Hall
-        if (stIdx >= 8 && f === 0) {
-          tbox(stIdx === 9 ? 4.4 : 3.4, 0.025, d - 0.6, carpetMat, 0, y + 0.014, 0, inGroup, false, true);
+          // Atrium Balustrade Railings along 3 open edges!
+          var railH = 0.96;
+          var edgeZ = -d / 2 + atr.galleryD - 0.08;
+          var sideLen = d - atr.galleryD - 0.15;
+          var sideMidZ = edgeZ + sideLen / 2;
+          // Back gallery front rail
+          tbox(galW + 0.14, 0.1, 0.14, goldMat, 0, y + railH, edgeZ, inGroup, false, false);
+          tbox(galW + 0.14, 0.12, 0.16, trimMat, 0, y + 0.06, edgeZ, inGroup, false, false);
+          var nBack = Math.max(6, Math.round(galW * 1.5));
+          for (var bi = 0; bi <= nBack; bi++) {
+            balusterPosts.push({ x: -atr.halfW + (bi / nBack) * galW, y: y + railH / 2, z: edgeZ });
+          }
+          // Left & right overlook rails
+          [-1, 1].forEach(function (side) {
+            var rx = side * (atr.halfW + 0.08);
+            tbox(0.14, 0.1, sideLen, goldMat, rx, y + railH, sideMidZ, inGroup, false, false);
+            tbox(0.16, 0.12, sideLen, trimMat, rx, y + 0.06, sideMidZ, inGroup, false, false);
+            var nSide = Math.max(5, Math.round(sideLen * 1.3));
+            for (var si = 0; si <= nSide; si++) {
+              balusterPosts.push({ x: rx, y: y + railH / 2, z: edgeZ + (si / nSide) * sideLen });
+            }
+            // Corner newel posts with golden finials
+            addMesh(new THREE.BoxGeometry(0.28, railH + 0.16, 0.28), trimMat, rx, y + (railH + 0.16) / 2, edgeZ, inGroup);
+            addMesh(new THREE.SphereGeometry(0.15, 10, 8), goldMat, rx, y + railH + 0.26, edgeZ, inGroup);
+            addMesh(new THREE.BoxGeometry(0.28, railH + 0.16, 0.28), trimMat, rx, y + (railH + 0.16) / 2, d / 2 - 0.16, inGroup);
+            addMesh(new THREE.SphereGeometry(0.15, 10, 8), goldMat, rx, y + railH + 0.26, d / 2 - 0.16, inGroup);
+          });
+        } else {
+          tbox(w, slabT, d, flMat, 0, y - slabT / 2, 0, inGroup, false, true);
+          tbox(w + 0.36, slabT + 0.02, 0.16, stIdx >= 6 ? trimMat : woodTrimMat, 0, y - slabT / 2, d / 2 + 0.08, inGroup, false, false);
+          addFloorHit(0, y, 0, w, d, f);
+          // Royal red carpet runner on Castle/Estate 1F Grand Entrance Hall
+          if (stIdx >= 7 && f === 0) {
+            var carpW = stIdx === 9 ? 5.6 : (stIdx === 8 ? 4.4 : 3.4);
+            tbox(carpW, 0.028, d - 0.8, carpetMat, 0, y + 0.015, 0, inGroup, false, true);
+          }
         }
-        // Subtle floor front trim (dollhouse cutaway edge)
-        tbox(w + 0.36, 0.24, 0.14, stIdx >= 6 ? trimMat : woodTrimMat, 0, y - 0.11, d / 2 + 0.07, inGroup, false, false);
-
-        // Raycast hit plane for placing/moving furniture on this floor
-        var hit = new THREE.Mesh(new THREE.BoxGeometry(w, 0.12, d), new THREE.MeshBasicMaterial({ visible: false }));
-        hit.position.set(0, y + 0.02, 0);
-        hit.userData.floor = f;
-        inGroup.add(hit);
-        inFloors.push(hit);
 
         // ---- Back & Side Walls ----
-        tbox(w + 0.36, fh, 0.22, wallMat, 0, y + fh / 2, -d / 2 - 0.11, inGroup, false, true);
+        tbox(w + 0.36, fh, 0.24, wallMat, 0, y + fh / 2, -d / 2 - 0.12, inGroup, false, true);
         [-1, 1].forEach(function (s) {
-          tbox(0.22, fh, d, wallMat, s * (w / 2 + 0.11), y + fh / 2, 0, inGroup, false, true);
+          tbox(0.24, fh, d, wallMat, s * (w / 2 + 0.12), y + fh / 2, 0, inGroup, false, true);
         });
 
-        // Wainscoting + Baseboard + Crown molding (realistic room finish!)
-        var wainH = stIdx >= 8 ? 1.15 : (stIdx >= 6 ? 0.95 : 0.78);
+        // Wainscoting + Baseboard + Crown molding
+        var wainH = stIdx >= 8 ? 1.35 : (stIdx >= 6 ? 1.05 : 0.78);
         if (stIdx >= 2) {
           tbox(w, wainH, 0.05, trimMat, 0, y + wainH / 2, -d / 2 + 0.025, inGroup, false, true);
-          tbox(w, 0.1, 0.08, stIdx >= 8 ? goldMat : woodTrimMat, 0, y + wainH + 0.03, -d / 2 + 0.03, inGroup, false, false);
-          // Crown molding near ceiling
-          tbox(w + 0.1, 0.16, 0.12, trimMat, 0, y + fh - 0.08, -d / 2 + 0.06, inGroup, false, false);
-          // Soft AO strip along back-wall / floor crease
-          var aoPlane = addMesh(new THREE.PlaneGeometry(w, 0.85), aoMat, 0, y + 0.012, -d / 2 + 0.44, inGroup, false, false);
+          tbox(w, 0.11, 0.08, stIdx >= 8 ? goldMat : woodTrimMat, 0, y + wainH + 0.04, -d / 2 + 0.03, inGroup, false, false);
+          if (!hasAtriumCutout || f === floors - 1) {
+            tbox(w + 0.1, 0.18, 0.14, trimMat, 0, y + fh - 0.09, -d / 2 + 0.07, inGroup, false, false);
+          }
+          var aoPlane = addMesh(new THREE.PlaneGeometry(w, 0.95), aoMat, 0, y + 0.014, -d / 2 + 0.48, inGroup, false, false);
           aoPlane.rotation.x = -Math.PI / 2;
         }
 
         // ---- Room Partitions (realistic floor plan with open arched walkways!) ----
         var parts = getRoomPartitions(stIdx, f);
-        var clearH = fh - 0.24; // keep below next floor slab to prevent Z-fighting
+        var clearH = fh - 0.26;
         parts.forEach(function (px) {
-          // Back partial wall (leaves front half open so dollhouse stays visible & navigable)
-          var partDepth = d * 0.52;
+          var partDepth = d * 0.5;
           var partZ = -d / 2 + partDepth / 2;
-          tbox(0.24, clearH, partDepth, wallMat, px, y + clearH / 2, partZ, inGroup, false, true);
-          // Decorative front pillar / arch framing the partition edge
-          var pillarColor = stIdx >= 8 ? 0xf3ecde : 0xfbf7f0;
-          var pillarMat = stIdx >= 8 ? gfx.getTexMat("stoneWall", { color: pillarColor, rx: 1, ry: 3, rough: 0.7 }) : trimMat;
-          tbox(0.36, clearH, 0.36, pillarMat, px, y + clearH / 2, -d / 2 + partDepth + 0.06, inGroup, true, true);
-          // Top transom beam across front half (sits cleanly under ceiling)
-          var openSpan = d - partDepth - 0.12;
-          var beamH = stIdx >= 8 && f === 0 ? 0.62 : 0.34;
-          tbox(0.24, beamH, openSpan, trimMat, px, y + clearH - beamH / 2, -d / 2 + partDepth + openSpan / 2, inGroup, false, false);
-          if (stIdx >= 6) {
-            tbox(0.5, 0.16, 0.5, goldMat, px, y + clearH - 0.16, -d / 2 + partDepth + 0.06, inGroup, false, false);
-            tbox(0.48, 0.2, 0.48, pillarMat, px, y + 0.1, -d / 2 + partDepth + 0.06, inGroup, false, false);
+          // At atrium boundary on 1F, use grand open colonnade instead of solid wall so the grand hall feels truly palatial!
+          var isAtriumColonnade = !!(atr && f === 0 && Math.abs(Math.abs(px) - atr.halfW) < 0.5);
+          if (isAtriumColonnade) {
+            var pMat = stIdx >= 8 ? stonePillarMat : trimMat;
+            var colZs = [-d / 2 + 2.2, 0, d / 2 - 1.6];
+            colZs.forEach(function (cz) {
+              addMesh(new THREE.CylinderGeometry(0.32, 0.38, clearH, 14), pMat, px, y + clearH / 2, cz, inGroup, true, true);
+              tbox(0.88, 0.24, 0.88, pMat, px, y + 0.12, cz, inGroup, false, true);
+              tbox(0.88, 0.22, 0.88, goldMat, px, y + clearH - 0.14, cz, inGroup, false, false);
+            });
+            tbox(0.42, 0.65, d - 0.3, trimMat, px, y + clearH - 0.32, 0, inGroup, false, false);
+          } else {
+            tbox(0.24, clearH, partDepth, wallMat, px, y + clearH / 2, partZ, inGroup, false, true);
+            var pillarMat = stIdx >= 8 ? stonePillarMat : trimMat;
+            tbox(0.38, clearH, 0.38, pillarMat, px, y + clearH / 2, -d / 2 + partDepth + 0.06, inGroup, true, true);
+            var openSpan = d - partDepth - 0.12;
+            var beamH = stIdx >= 8 ? 0.52 : 0.34;
+            tbox(0.26, beamH, openSpan, trimMat, px, y + clearH - beamH / 2, -d / 2 + partDepth + openSpan / 2, inGroup, false, false);
+            if (stIdx >= 6) {
+              tbox(0.54, 0.16, 0.54, goldMat, px, y + clearH - 0.16, -d / 2 + partDepth + 0.06, inGroup, false, false);
+              tbox(0.52, 0.2, 0.52, pillarMat, px, y + 0.1, -d / 2 + partDepth + 0.06, inGroup, false, false);
+            }
           }
         });
 
-        // ---- Back-Wall Windows (scaled to room width & ceiling height) ----
-        var winCount = w >= 28 ? 6 : (w >= 20 ? 5 : (w >= 14 ? 4 : (w >= 9 ? 3 : 2)));
-        var winW = stIdx >= 8 ? 1.55 : 1.12;
-        var winH = Math.min(fh * 0.54, stIdx >= 8 && f === 0 ? 2.85 : 1.48);
-        var winY = y + Math.max(1.55, fh * 0.54);
+        // ---- Back-Wall Windows (scaled generously to ceiling height!) ----
+        var winCount = w >= 42 ? 8 : (w >= 32 ? 7 : (w >= 22 ? 6 : (w >= 14 ? 4 : (w >= 9 ? 3 : 2))));
+        var winW = stIdx >= 9 ? 1.85 : (stIdx >= 8 ? 1.65 : 1.18);
+        var winH = Math.min(fh * 0.58, stIdx >= 9 && f === 0 ? 3.8 : (stIdx >= 8 ? 2.65 : 1.6));
+        var winY = y + Math.max(1.6, fh * 0.55);
         var curtainCols = [0xf2a7c3, 0xe8a0b8, 0x8fb8de, 0xb78ed6, 0x9b2d42];
         var curColor = stIdx >= 8 ? 0x9e2d42 : (stIdx >= 6 ? 0x7b63a8 : curtainCols[f % 3]);
         var curMat = gfx.getTexMat("fabric", { color: curColor, rx: 1, ry: 2, rough: 0.88 });
 
         for (var wi = 0; wi < winCount; wi++) {
           var wx = (wi - (winCount - 1) / 2) * (w / (winCount + 0.35));
-          // avoid overlapping central grand stair on 1F (stages 6-9) or front door on left
-          if (f === 0 && stIdx >= 6 && Math.abs(wx) < 2.2) continue;
-          if (f === 0 && stIdx < 6 && wx < -w / 2 + 2.0) continue;
-          // avoid overlapping partition walls
-          var nearPart = parts.some(function (px) { return Math.abs(px - wx) < winW * 0.72; });
+          // Keep central atrium wall reserved for grand staircase & stained glass rose/gothic windows
+          if (atr && Math.abs(wx) < atr.halfW + 0.6) continue;
+          if (f === 0 && !atr && wx < -w / 2 + 2.2) continue;
+          var nearPart = parts.some(function (px) { return Math.abs(px - wx) < winW * 0.78; });
           if (nearPart) continue;
 
           var wg = new THREE.Group();
           wg.position.set(wx, winY, -d / 2 + 0.05);
           inGroup.add(wg);
-          tbox(winW + 0.18, winH + 0.18, 0.08, trimMat, 0, 0, 0, wg, false, false);
+          tbox(winW + 0.2, winH + 0.2, 0.08, trimMat, 0, 0, 0, wg, false, false);
           var wm = new THREE.MeshStandardMaterial({
             color: 0xbfe3f2, roughness: 0.15, metalness: 0.1,
             emissive: 0x8ecae6, emissiveIntensity: 0.35
@@ -1127,188 +1201,258 @@
           if (stIdx >= 6) {
             var agW = addMesh(new THREE.CylinderGeometry(winW / 2, winW / 2, 0.09, 14), wm, 0, winH / 2, 0.01, wg, false, false);
             agW.rotation.x = Math.PI / 2;
-            var afW = addMesh(new THREE.CylinderGeometry(winW / 2 + 0.09, winW / 2 + 0.09, 0.07, 14), trimMat, 0, winH / 2, 0, wg, false, false);
+            var afW = addMesh(new THREE.CylinderGeometry(winW / 2 + 0.1, winW / 2 + 0.1, 0.07, 14), trimMat, 0, winH / 2, 0, wg, false, false);
             afW.rotation.x = Math.PI / 2;
           }
           inWindowMats.push(wm);
-          tbox(0.07, winH, 0.11, trimMat, 0, 0, 0.02, wg, false, false);
-          tbox(winW, 0.07, 0.11, trimMat, 0, 0, 0.02, wg, false, false);
-          // Curtains + rod
+          tbox(0.08, winH, 0.11, trimMat, 0, 0, 0.02, wg, false, false);
+          tbox(winW, 0.08, 0.11, trimMat, 0, 0, 0.02, wg, false, false);
           [-1, 1].forEach(function (s) {
-            var cur = tbox(0.34, winH + 0.32, 0.08, curMat, s * (winW / 2 + 0.14), 0.02, 0.09, wg, false, false);
-            cur.rotation.z = 0.04 * s;
+            var cur = tbox(0.38, winH + 0.4, 0.09, curMat, s * (winW / 2 + 0.18), 0.02, 0.09, wg, false, false);
+            cur.rotation.z = 0.035 * s;
           });
-          addMesh(new THREE.CylinderGeometry(0.04, 0.04, winW + 0.85, 8), stIdx >= 6 ? goldMat : woodTrimMat,
-            0, winH / 2 + (stIdx >= 6 ? winW * 0.45 : 0.2), 0.1, wg, false, false).rotation.z = Math.PI / 2;
-        }
-
-        // ---- Castle 3F Rose Stained Glass Window ----
-        if (stIdx >= 8 && f === 2) {
-          var sgIn = new THREE.MeshStandardMaterial({
-            map: gfx.textures.stainedGlass, roughness: 0.2,
-            emissive: 0xffd27a, emissiveIntensity: 0.35
-          });
-          addMesh(new THREE.CircleGeometry(1.35, 24), sgIn, 0, y + fh * 0.56, -d / 2 + 0.06, inGroup, false, false);
-          var sgRim = addMesh(new THREE.TorusGeometry(1.38, 0.1, 8, 24), goldMat, 0, y + fh * 0.56, -d / 2 + 0.08, inGroup, false, false);
-          inWindowMats.push(sgIn);
+          addMesh(new THREE.CylinderGeometry(0.045, 0.045, winW + 0.95, 8), stIdx >= 6 ? goldMat : woodTrimMat,
+            0, winH / 2 + (stIdx >= 6 ? winW * 0.45 : 0.22), 0.1, wg, false, false).rotation.z = Math.PI / 2;
         }
 
         // ---- Fireplace Mantel on Back Wall (Mansion & Castle left dining wing) ----
         if (stIdx >= 6 && f === 0) {
-          var fpX = -w * 0.37;
+          var fpX = atr ? (-atr.halfW - (w / 2 - atr.halfW) * 0.45) : (-w * 0.32);
           var fpMat = gfx.getTexMat("stoneWall", { color: 0xeee6d8, rx: 2, ry: 2, rough: 0.72 });
           var fpG = new THREE.Group();
-          fpG.position.set(fpX, y, -d / 2 + 0.32);
+          fpG.position.set(fpX, y, -d / 2 + 0.42);
           inGroup.add(fpG);
-          tbox(2.1, 1.55, 0.58, fpMat, 0, 0.78, 0, fpG);
-          tbox(2.38, 0.18, 0.72, trimMat, 0, 1.6, 0.04, fpG);
-          tbox(1.15, 0.95, 0.42, mat(0x2a2422, 0.95), 0, 0.48, 0.15, fpG, false, false);
+          var fpScale = stIdx >= 9 ? 1.45 : (stIdx >= 8 ? 1.25 : 1.05);
+          fpG.scale.setScalar(fpScale);
+          tbox(2.2, 1.75, 0.65, fpMat, 0, 0.88, 0, fpG);
+          tbox(2.5, 0.2, 0.78, trimMat, 0, 1.82, 0.04, fpG);
+          tbox(1.25, 1.05, 0.46, mat(0x2a2422, 0.95), 0, 0.52, 0.16, fpG, false, false);
           var emberMat = new THREE.MeshStandardMaterial({ color: 0xff943d, emissive: 0xff6b22, emissiveIntensity: 0.85, roughness: 0.5 });
-          addMesh(new THREE.ConeGeometry(0.32, 0.62, 8), emberMat, 0, 0.38, 0.2, fpG, false, false);
-          addMesh(new THREE.ConeGeometry(0.2, 0.44, 8), new THREE.MeshBasicMaterial({ color: 0xffe488 }), 0.14, 0.34, 0.24, fpG, false, false);
+          addMesh(new THREE.ConeGeometry(0.35, 0.7, 8), emberMat, 0, 0.4, 0.22, fpG, false, false);
+          addMesh(new THREE.ConeGeometry(0.22, 0.5, 8), new THREE.MeshBasicMaterial({ color: 0xffe488 }), 0.14, 0.36, 0.26, fpG, false, false);
         }
 
-        // ---- Chandeliers / Ceiling Fixtures (Stages 4+) ----
+        // ---- Wing Chandeliers / Ceiling Fixtures (Stages 4+) ----
         if (stIdx >= 4) {
-          var chXs = stIdx >= 9 ? (f === 0 ? [-11.5, 0, 11.5] : [-11.5, 0, 11.5])
-            : (stIdx >= 6 ? [-w * 0.3, 0, w * 0.3] : [0]);
-          chXs.forEach(function (cx, cIdx) {
+          var chXs = atr
+            ? [-w * 0.35, w * 0.35] // Atrium gets its own towering multi-tier chandelier below!
+            : [0];
+          chXs.forEach(function (cx) {
             var chG = new THREE.Group();
             chG.position.set(cx, y + fh, 0);
             inGroup.add(chG);
-            var isGrand = stIdx >= 8 && f === 0 && cx === 0;
-            var drop = isGrand ? 1.35 : (stIdx >= 6 ? 0.85 : 0.48);
+            var drop = stIdx >= 8 ? 1.25 : (stIdx >= 6 ? 0.9 : 0.5);
             addMesh(new THREE.CylinderGeometry(0.035, 0.035, drop, 8), goldMat, 0, -drop / 2, 0, chG, false, false);
-            var ringR = isGrand ? 1.15 : (stIdx >= 6 ? 0.62 : 0.32);
+            var ringR = stIdx >= 8 ? 0.85 : (stIdx >= 6 ? 0.6 : 0.34);
             var ringM = addMesh(new THREE.TorusGeometry(ringR, 0.055, 8, 20), goldMat, 0, -drop, 0, chG, false, false);
             ringM.rotation.x = Math.PI / 2;
             var bulbMat = new THREE.MeshStandardMaterial({ color: 0xfff6d8, emissive: 0xffcf70, emissiveIntensity: 0.55 });
-            var bulbs = isGrand ? 8 : (stIdx >= 6 ? 6 : 3);
+            var bulbs = stIdx >= 8 ? 8 : (stIdx >= 6 ? 6 : 3);
             for (var bi = 0; bi < bulbs; bi++) {
               var ba = (bi / bulbs) * Math.PI * 2;
-              addMesh(new THREE.SphereGeometry(isGrand ? 0.12 : 0.08, 8, 7), bulbMat,
+              addMesh(new THREE.SphereGeometry(stIdx >= 8 ? 0.11 : 0.08, 8, 7), bulbMat,
                 Math.cos(ba) * ringR, -drop + 0.1, Math.sin(ba) * ringR, chG, false, false);
             }
-            // Keep real PointLights strictly bounded (<= 2 total across interior for mobile speed!)
-            var pl = null;
-            if ((isGrand || (stIdx >= 6 && f === 0 && cx === 0))) {
-              pl = new THREE.PointLight(0xffd28a, 0.4, w * 0.9);
-              pl.position.set(0, -drop - 0.3, 0);
-              chG.add(pl);
-            }
-            ceilingLights.push({ light: pl, bulbMat: bulbMat });
+            ceilingLights.push({ light: null, bulbMat: bulbMat });
           });
         }
 
         // ---- Roof Cutaway on Top Floor ----
         if (f === floors - 1) {
           var roofInMat = gfx.getTexMat("roofTile", {
-            color: roofColors[stIdx], rx: Math.max(4, Math.round(w * 0.45)), ry: 2,
+            color: roofColors[stIdx], rx: Math.max(4, Math.round(w * 0.42)), ry: 2,
             rough: 0.72, bump: "roofTileBump", bumpScale: 0.03
           });
-          var peakH = stIdx >= 8 ? 2.8 : (stIdx >= 6 ? 2.1 : 1.55);
-          var backPanel = tbox(w + 0.9, 0.18, Math.hypot(d / 2, peakH), roofInMat, 0, y + fh + peakH * 0.48, -d / 4, inGroup, false, false);
+          var peakH = stIdx >= 9 ? 3.8 : (stIdx >= 8 ? 3.1 : (stIdx >= 6 ? 2.4 : 1.65));
+          var backPanel = tbox(w + 1.0, 0.2, Math.hypot(d / 2, peakH), roofInMat, 0, y + fh + peakH * 0.48, -d / 4, inGroup, false, false);
           backPanel.rotation.x = Math.atan2(peakH, d / 2);
-          var frontPanel = tbox(w + 0.9, 0.18, 1.35, roofInMat, 0, y + fh + peakH - 0.25, d / 2 - 0.4, inGroup, false, false);
+          var frontPanel = tbox(w + 1.0, 0.2, 1.5, roofInMat, 0, y + fh + peakH - 0.28, d / 2 - 0.45, inGroup, false, false);
           frontPanel.rotation.x = -Math.atan2(peakH, d / 2);
-          tbox(w + 1.0, 0.24, 0.38, roofInMat, 0, y + fh + peakH, 0, inGroup, false, false);
-          // Castle cutaway decorative spires atop roof
+          tbox(w + 1.1, 0.26, 0.42, roofInMat, 0, y + fh + peakH, 0, inGroup, false, false);
           if (stIdx >= 8) {
             [-w / 2, w / 2].forEach(function (tx) {
-              addMesh(new THREE.ConeGeometry(1.15, 2.6, 12), roofInMat, tx, y + fh + 1.5, -d / 2, inGroup, false, false);
-              addMesh(new THREE.SphereGeometry(0.18, 10, 8), goldMat, tx, y + fh + 2.9, -d / 2, inGroup, false, false);
+              addMesh(new THREE.ConeGeometry(1.4, 3.2, 12), roofInMat, tx, y + fh + 1.8, -d / 2, inGroup, false, false);
+              addMesh(new THREE.SphereGeometry(0.22, 10, 8), goldMat, tx, y + fh + 3.5, -d / 2, inGroup, false, false);
             });
-            addMesh(new THREE.ConeGeometry(1.6, 3.3, 12), roofInMat, 0, y + fh + peakH + 1.5, -0.2, inGroup, false, false);
-            addMesh(new THREE.SphereGeometry(0.22, 10, 8), goldMat, 0, y + fh + peakH + 3.25, -0.2, inGroup, false, false);
+            addMesh(new THREE.ConeGeometry(2.1, 4.2, 12), roofInMat, 0, y + fh + peakH + 1.9, -0.2, inGroup, false, false);
+            addMesh(new THREE.SphereGeometry(0.28, 10, 8), goldMat, 0, y + fh + peakH + 4.15, -0.2, inGroup, false, false);
           }
-          // Gable ends
           [-1, 1].forEach(function (s) {
             var gs = new THREE.Shape();
             gs.moveTo(-d / 2, 0); gs.lineTo(d / 2, 0); gs.lineTo(0, peakH); gs.closePath();
-            var gm = addMesh(new THREE.ShapeGeometry(gs), wallMat, s * (w / 2 + 0.11), y + fh, 0, inGroup, false, false);
+            var gm = addMesh(new THREE.ShapeGeometry(gs), wallMat, s * (w / 2 + 0.12), y + fh, 0, inGroup, false, false);
             gm.rotation.y = s > 0 ? -Math.PI / 2 : Math.PI / 2;
           });
         }
       }
 
+      // Render all atrium balustrade spindles in 1 single InstancedMesh!
+      if (balusterPosts.length) {
+        addInstanced(new THREE.CylinderGeometry(0.036, 0.045, 0.86, 6), trimMat, balusterPosts, inGroup, false, false);
+      }
+
+      // ---- GRAND MULTI-STORY ATRIUM CENTERPIECE (1F-2F Mansion / 1F-3F Castle!) ----
+      if (atr) {
+        var atrTopY = floorBaseY(stIdx, atr.topFloor) + floorHeightAt(stIdx, atr.topFloor);
+        // 1. Towering Gothic Arched Back Windows flanking the atrium back wall
+        var gWinXs = stIdx >= 9 ? [-4.2, 4.2] : (stIdx >= 8 ? [-3.2, 3.2] : [-2.2, 2.2]);
+        var gWinW = stIdx >= 9 ? 2.1 : 1.55;
+        var gWinBotY = floorBaseY(stIdx, 1) + 0.7;
+        var gWinH = Math.max(2.6, (atrTopY - gWinBotY) * 0.72);
+        var gWinMidY = gWinBotY + gWinH / 2;
+        var atrCurMat = gfx.getTexMat("fabric", { color: stIdx >= 8 ? 0x8f2238 : 0x6b5698, rx: 1, ry: 3, rough: 0.86 });
+        gWinXs.forEach(function (gx) {
+          var gwg = new THREE.Group();
+          gwg.position.set(gx, gWinMidY, -d / 2 + 0.06);
+          inGroup.add(gwg);
+          tbox(gWinW + 0.24, gWinH + 0.24, 0.09, trimMat, 0, 0, 0, gwg, false, false);
+          var gwm = new THREE.MeshStandardMaterial({
+            color: 0xbce4f7, roughness: 0.14, metalness: 0.12,
+            emissive: 0x90cce8, emissiveIntensity: 0.42
+          });
+          addMesh(new THREE.BoxGeometry(gWinW, gWinH, 0.1), gwm, 0, 0, 0.01, gwg, false, false);
+          var gArch = addMesh(new THREE.CylinderGeometry(gWinW / 2, gWinW / 2, 0.1, 16), gwm, 0, gWinH / 2, 0.01, gwg, false, false);
+          gArch.rotation.x = Math.PI / 2;
+          var gFrame = addMesh(new THREE.CylinderGeometry(gWinW / 2 + 0.12, gWinW / 2 + 0.12, 0.08, 16), trimMat, 0, gWinH / 2, 0, gwg, false, false);
+          gFrame.rotation.x = Math.PI / 2;
+          inWindowMats.push(gwm);
+          tbox(0.09, gWinH + gWinW * 0.45, 0.12, trimMat, 0, gWinW * 0.18, 0.02, gwg, false, false);
+          tbox(gWinW, 0.09, 0.12, trimMat, 0, 0, 0.02, gwg, false, false);
+          tbox(gWinW, 0.09, 0.12, trimMat, 0, gWinH * 0.3, 0.02, gwg, false, false);
+          [-1, 1].forEach(function (s) {
+            tbox(0.45, gWinH + 0.8, 0.1, atrCurMat, s * (gWinW / 2 + 0.24), 0.1, 0.1, gwg, false, false);
+          });
+        });
+
+        // 2. Giant Stained Glass Rose Window centered high in the atrium!
+        var roseR = stIdx === 9 ? 2.45 : (stIdx === 8 ? 1.85 : 1.25);
+        var roseY = atrTopY - roseR - (stIdx >= 8 ? 1.15 : 0.75);
+        var sgRose = new THREE.MeshStandardMaterial({
+          map: gfx.textures.stainedGlass, roughness: 0.18, metalness: 0.1,
+          emissive: 0xffd27a, emissiveIntensity: 0.42
+        });
+        addMesh(new THREE.CircleGeometry(roseR, 28), sgRose, 0, roseY, -d / 2 + 0.08, inGroup, false, false);
+        addMesh(new THREE.TorusGeometry(roseR + 0.06, 0.14, 10, 28), goldMat, 0, roseY, -d / 2 + 0.1, inGroup, false, false);
+        inWindowMats.push(sgRose);
+
+        // 3. Monumental Multi-Tier Golden Atrium Chandelier hanging from the 3F/2F roof!
+        var chG = new THREE.Group();
+        chG.position.set(0, atrTopY, 1.2);
+        inGroup.add(chG);
+        var chainLen = stIdx >= 8 ? (atrTopY * 0.32) : (atrTopY * 0.22);
+        addMesh(new THREE.CylinderGeometry(0.06, 0.06, chainLen, 10), goldMat, 0, -chainLen / 2, 0, chG, false, false);
+        var bulbM = new THREE.MeshStandardMaterial({ color: 0xfff8dc, emissive: 0xffcf70, emissiveIntensity: 0.65 });
+        var tiers = stIdx >= 9
+          ? [{ dy: 0, r: 2.3, n: 12 }, { dy: 0.95, r: 1.55, n: 8 }, { dy: 1.7, r: 0.85, n: 6 }]
+          : (stIdx >= 8 ? [{ dy: 0, r: 1.8, n: 10 }, { dy: 0.8, r: 1.1, n: 6 }] : [{ dy: 0, r: 1.25, n: 8 }]);
+        tiers.forEach(function (tr) {
+          var ty = -chainLen - tr.dy;
+          var rm = addMesh(new THREE.TorusGeometry(tr.r, 0.08, 8, 24), goldMat, 0, ty, 0, chG, false, false);
+          rm.rotation.x = Math.PI / 2;
+          for (var k = 0; k < tr.n; k++) {
+            var a = (k / tr.n) * Math.PI * 2;
+            addMesh(new THREE.SphereGeometry(0.14, 8, 7), bulbM, Math.cos(a) * tr.r, ty + 0.14, Math.sin(a) * tr.r, chG, false, false);
+          }
+        });
+        // Central crystal pendant
+        addMesh(new THREE.OctahedronGeometry(stIdx >= 9 ? 0.52 : 0.36), new THREE.MeshStandardMaterial({ color: 0xfffdf2, roughness: 0.1, metalness: 0.2, emissive: 0xffdf9a, emissiveIntensity: 0.45 }),
+          0, -chainLen - (tiers.length * 0.85) - 0.3, 0, chG, false, false);
+        var atrLight = new THREE.PointLight(0xffd794, 0.55, w * 1.15);
+        atrLight.position.set(0, -chainLen - 1.5, 0);
+        chG.add(atrLight);
+        ceilingLights.push({ light: atrLight, bulbMat: bulbM });
+
+        // 4. Full-Height Monumental Atrium Framing Columns rising from 1F to top!
+        [-atr.halfW, atr.halfW].forEach(function (ax) {
+          addMesh(new THREE.CylinderGeometry(0.36, 0.42, atrTopY - 0.2, 14), stonePillarMat, ax, (atrTopY - 0.2) / 2, -d / 2 + 0.45, inGroup, false, true);
+          tbox(0.95, 0.26, 0.95, goldMat, ax, atrTopY - 0.28, -d / 2 + 0.45, inGroup, false, false);
+        });
+      }
+
       // ---- Ground Floor Entrance Door ----
-      var doorX = stIdx >= 6 ? -w / 2 + 1.45 : -w / 2 + 0.95;
+      var doorX = atr ? -w / 2 + 2.1 : -w / 2 + 1.05;
       var doorG = new THREE.Group();
       doorG.position.set(doorX, 0, -d / 2 + 0.08);
       inGroup.add(doorG);
-      var inDoorH = stIdx >= 8 ? 2.6 : 2.15;
-      var inDoorW = stIdx >= 8 ? 1.35 : 0.95;
-      tbox(inDoorW + 0.16, inDoorH + 0.12, 0.09, trimMat, 0, (inDoorH + 0.12) / 2, 0, doorG, false, false);
-      tbox(inDoorW, inDoorH, 0.11, mat(stIdx >= 8 ? 0x6b3a4a : 0xc26844, 0.72), 0, inDoorH / 2, 0.02, doorG, false, false);
-      addMesh(new THREE.SphereGeometry(0.065, 10, 8), goldMat, inDoorW * 0.34, inDoorH * 0.48, 0.11, doorG, false, false);
-      tbox(1.35, 0.04, 0.78, mat(0xd95648, 0.92), doorX, 0.02, -d / 2 + 0.78, inGroup, false, true);
+      var inDoorH = stIdx >= 9 ? 3.2 : (stIdx >= 8 ? 2.8 : 2.15);
+      var inDoorW = stIdx >= 9 ? 1.75 : (stIdx >= 8 ? 1.45 : 0.98);
+      tbox(inDoorW + 0.2, inDoorH + 0.14, 0.1, trimMat, 0, (inDoorH + 0.14) / 2, 0, doorG, false, false);
+      tbox(inDoorW, inDoorH, 0.12, mat(stIdx >= 8 ? 0x6b3a4a : 0xc26844, 0.72), 0, inDoorH / 2, 0.02, doorG, false, false);
+      addMesh(new THREE.SphereGeometry(0.075, 10, 8), goldMat, inDoorW * 0.34, inDoorH * 0.46, 0.12, doorG, false, false);
+      tbox(inDoorW + 0.5, 0.04, 0.95, mat(0xd95648, 0.92), doorX, 0.02, -d / 2 + 0.88, inGroup, false, true);
 
-      // ---- Stairs (1F->2F and 2F->3F) ----
+      // ---- Stairs (1F->2F Grand Imperial Staircase inside Atrium, and 2F->3F Stone Staircase) ----
       if (floors >= 2) {
         var h0 = floorHeightAt(stIdx, 0);
-        if (stIdx >= 6) {
-          // Grand Central Imperial Staircase (両開き大階段 / グラン・エスカリエ!)
-          var stepsLow = 7;
+        if (atr) {
+          // Grand Imperial Split Staircase matching tall 1F ceiling!
+          var stepsLow = stIdx >= 9 ? 10 : 8;
           var landingY = h0 * 0.56;
-          var stairW = stIdx === 9 ? 2.8 : 2.2;
+          var stairW = stIdx === 9 ? 4.4 : (stIdx === 8 ? 3.4 : 2.5);
           var stepMat = stIdx >= 8 ? marbleFloorMat : woodFloorMat;
+          var startZ = -d / 2 + atr.galleryD + (stIdx >= 9 ? 2.6 : 1.8);
+          var stepDz = (startZ - (-d / 2 + atr.galleryD * 0.65)) / stepsLow;
           for (var s1 = 0; s1 < stepsLow; s1++) {
             var sy = (s1 + 0.5) * (landingY / stepsLow);
-            var sz = -d / 2 + 3.2 - s1 * 0.36;
-            tbox(stairW, landingY / stepsLow, 0.42, stepMat, 0, sy, sz, inGroup, true, true);
-            if (stIdx >= 8) {
-              tbox(stairW * 0.62, 0.03, 0.43, carpetMat, 0, sy + (landingY / stepsLow) * 0.5 + 0.015, sz, inGroup, false, false);
+            var sz = startZ - s1 * stepDz;
+            tbox(stairW, landingY / stepsLow, stepDz + 0.08, stepMat, 0, sy, sz, inGroup, true, true);
+            if (stIdx >= 7) {
+              tbox(stairW * 0.64, 0.032, stepDz + 0.09, carpetMat, 0, sy + (landingY / stepsLow) * 0.5 + 0.016, sz, inGroup, false, false);
             }
           }
-          // Mid landing
-          tbox(stairW + 1.8, 0.22, 1.35, stepMat, 0, landingY, -d / 2 + 0.72, inGroup, true, true);
-          // Upper split flights left & right to 2F gallery
-          var stepsHi = 5;
+          // Mid landing platform
+          var landZ = -d / 2 + atr.galleryD * 0.5;
+          tbox(stairW + 2.4, 0.28, atr.galleryD * 0.95, stepMat, 0, landingY, landZ, inGroup, true, true);
+          // Upper split flights sweeping left & right up to 2F gallery
+          var stepsHi = stIdx >= 9 ? 7 : 6;
+          var runX = (atr.halfW - stairW * 0.45);
           [-1, 1].forEach(function (side) {
             for (var s2 = 0; s2 < stepsHi; s2++) {
               var uy = landingY + (s2 + 1) * ((h0 - landingY) / stepsHi);
-              var ux = side * (stairW * 0.5 + 0.45 + s2 * 0.46);
-              tbox(0.5, 0.18, 1.1, stepMat, ux, uy - 0.09, -d / 2 + 0.68, inGroup, true, true);
-              if (stIdx >= 8) {
-                tbox(0.51, 0.025, 0.68, carpetMat, ux, uy + 0.015, -d / 2 + 0.68, inGroup, false, false);
+              var ux = side * (stairW * 0.48 + ((s2 + 0.5) / stepsHi) * Math.max(1.8, runX));
+              var sw = Math.max(0.55, runX / stepsHi + 0.08);
+              tbox(sw, 0.22, atr.galleryD * 0.85, stepMat, ux, uy - 0.11, landZ, inGroup, true, true);
+              if (stIdx >= 7) {
+                tbox(sw + 0.02, 0.028, atr.galleryD * 0.52, carpetMat, ux, uy + 0.015, landZ, inGroup, false, false);
               }
             }
           });
-          // Balustrade rails & golden finials
-          [-stairW / 2 - 0.1, stairW / 2 + 0.1].forEach(function (rx) {
-            addMesh(new THREE.CylinderGeometry(0.08, 0.1, 0.95, 10), trimMat, rx, 0.48, -d / 2 + 3.35, inGroup);
-            addMesh(new THREE.SphereGeometry(0.12, 10, 8), goldMat, rx, 1.0, -d / 2 + 3.35, inGroup);
+          // Grand entry newel posts with golden orbs
+          [-stairW / 2 - 0.14, stairW / 2 + 0.14].forEach(function (rx) {
+            addMesh(new THREE.CylinderGeometry(0.11, 0.14, 1.15, 10), trimMat, rx, 0.58, startZ + 0.25, inGroup);
+            addMesh(new THREE.SphereGeometry(0.17, 10, 8), goldMat, rx, 1.24, startZ + 0.25, inGroup);
           });
         } else {
           // Standard 2F wooden staircase on right side
-          var stairX = w / 2 - 0.95;
-          var steps = 9;
+          var stairX = w / 2 - 1.05;
+          var steps = 10;
           for (var si2 = 0; si2 < steps; si2++) {
-            tbox(1.35, 0.16, 0.52, woodTrimMat, stairX, 0.18 + si2 * (h0 / steps), d / 2 - 0.65 - si2 * ((d - 1.5) / steps), inGroup);
+            tbox(1.4, 0.16, 0.55, woodTrimMat, stairX, 0.18 + si2 * (h0 / steps), d / 2 - 0.7 - si2 * ((d - 1.6) / steps), inGroup);
           }
-          var railLen = Math.hypot(h0, d - 1.5);
+          var railLen = Math.hypot(h0, d - 1.6);
           var rail = addMesh(new THREE.CylinderGeometry(0.045, 0.045, railLen, 8), mat(0x9a6d45, 0.78),
-            stairX - 0.72, h0 / 2 + 0.68, 0.1, inGroup);
-          rail.rotation.x = -Math.atan2(d - 1.5, h0);
+            stairX - 0.74, h0 / 2 + 0.68, 0.1, inGroup);
+          rail.rotation.x = -Math.atan2(d - 1.6, h0);
         }
       }
 
-      // 2F -> 3F Staircase (Stages 8-9)
+      // 2F -> 3F Staircase (Stages 8-9, in right wing)
       if (floors >= 3) {
         var y1 = floorBaseY(stIdx, 1);
         var h1 = floorHeightAt(stIdx, 1);
-        var sx3 = w / 2 - 1.95;
-        var st3N = 10;
+        var sx3 = w / 2 - 2.35;
+        var st3N = 12;
+        var run3 = d - 3.0;
         for (var s3 = 0; s3 < st3N; s3++) {
-          var sy3 = y1 + 0.18 + s3 * (h1 / st3N);
-          var sz3 = d / 2 - 1.1 - s3 * ((d - 2.3) / st3N);
-          tbox(1.5, 0.18, 0.55, marbleFloorMat, sx3, sy3, sz3, inGroup);
-          tbox(0.95, 0.025, 0.56, carpetMat, sx3, sy3 + 0.1, sz3, inGroup, false, false);
+          var sy3 = y1 + 0.2 + s3 * (h1 / st3N);
+          var sz3 = d / 2 - 1.5 - s3 * (run3 / st3N);
+          tbox(1.7, 0.2, run3 / st3N + 0.12, marbleFloorMat, sx3, sy3, sz3, inGroup);
+          tbox(1.1, 0.028, run3 / st3N + 0.13, carpetMat, sx3, sy3 + 0.115, sz3, inGroup, false, false);
         }
-        var rail3Len = Math.hypot(h1, d - 2.3);
-        var rail3 = addMesh(new THREE.CylinderGeometry(0.05, 0.05, rail3Len, 8), goldMat,
-          sx3 - 0.8, y1 + h1 / 2 + 0.72, 0.05, inGroup);
-        rail3.rotation.x = -Math.atan2(d - 2.3, h1);
+        var rail3Len = Math.hypot(h1, run3);
+        var rail3 = addMesh(new THREE.CylinderGeometry(0.055, 0.055, rail3Len, 8), goldMat,
+          sx3 - 0.9, y1 + h1 / 2 + 0.75, 0, inGroup);
+        rail3.rotation.x = -Math.atan2(run3, h1);
       }
 
       // Tent bunting
@@ -1478,6 +1622,7 @@
 
   return {
     STAGES: STAGES,
+    getAtriumConfig: getAtriumConfig,
     floorBaseY: floorBaseY,
     floorHeightAt: floorHeightAt,
     totalInteriorHeight: totalInteriorHeight,
