@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>らぶてり ｜ ラブインテリア 無料体験版</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fceeea;color:#734f64;display:grid;place-items:center;overflow:hidden;height:100dvh;font:700 16px Meiryo,sans-serif}
+canvas{width:min(100vw,177.7778dvh);height:min(100dvh,56.25vw);touch-action:none;outline:none;display:block}
+@media(max-aspect-ratio:1/1){canvas{width:100vw;height:100dvh}}
+#loading{position:absolute;text-align:center;background:radial-gradient(ellipse,#fffaf0,#fceeea);inset:0;display:grid;place-content:center}
+h1{font-size:48px;margin:0;color:#da658e;text-shadow:2px 3px white}
+progress{margin:30px auto;accent-color:#df80a3;width:230px}
+#info{max-width:80vw}
+</style></head>
+<body><canvas id="stage" tabindex="0" aria-label="らぶてり 家具を置いて楽しむお庭とお部屋"></canvas>
+<div id="loading"><h1>らぶてり</h1>ラブインテリア<progress value="0"></progress><div id="info">お庭を準備しています…</div></div>
+<script>
+const stage=document.querySelector('#stage'),loading=document.querySelector('#loading');
+// Use one pointer for decoration gestures, even on browsers with multiple touches.
+// Unity 6000.7.0f1's native touch callback can raise a WebAssembly SuspendError.
+let active=null;
+for(const name of ['touchstart','touchmove','touchend','touchcancel']){
+ window.addEventListener(name,e=>{
+   if(e.target!==stage)return;
+   e.preventDefault();e.stopImmediatePropagation();
+   if(name==='touchstart' && active===null)active=e.changedTouches[0].identifier;
+   const finger=Array.from(e.changedTouches).find(t=>t.identifier===active);
+   if(!finger)return;
+   const type=name==='touchstart'?'mousedown':name==='touchmove'?'mousemove':'mouseup';
+   const options={clientX:finger.clientX,clientY:finger.clientY,bubbles:true,cancelable:true,view:window,button:0,buttons:type==='mouseup'?0:1};
+   if(type==='mousedown')stage.dispatchEvent(new MouseEvent('mousemove',options));
+   stage.dispatchEvent(new MouseEvent(type,options));
+   if(type==='mouseup')active=null;
+ },{capture:true,passive:false});
+}
+function failed(e){console.error(e);document.querySelector('#info').textContent=location.protocol==='file:'?'フォルダの試遊用バッチから開いてください。':'読み込めませんでした。ページを再読み込みしてください。'}
+const loader=document.createElement('script');
+loader.src='./Build/loveteri.loader.js';loader.onerror=failed;
+loader.onload=()=>createUnityInstance(stage,{
+ dataUrl:'./Build/loveteri.data.unityweb',frameworkUrl:'./Build/loveteri.framework.js.unityweb',
+ codeUrl:'./Build/loveteri.wasm.unityweb',streamingAssetsUrl:'./StreamingAssets',
+ companyName:'Lab3776',productName:'LoveInterior',productVersion:'0.1',devicePixelRatio:Math.min(2,window.devicePixelRatio||1)
+},n=>document.querySelector('progress').value=n).then(u=>{loading.remove();stage.focus()}).catch(failed);
+document.body.appendChild(loader);
+</script></body></html>

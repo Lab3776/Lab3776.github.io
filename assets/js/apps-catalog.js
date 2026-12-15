@@ -78,6 +78,31 @@ window.Lab3776Catalog = (function () {
       legalLinks: []
     },
     {
+      id: "loveteri",
+      category: "web",
+      monogram: "LI",
+      fallbackGlyph: "island",
+      accent: "web-game",
+      name: { ja: "らぶてり（ラブインテリア）", en: "Love Interior (Loveteri)" },
+      badge: { ja: "Web 体験版", en: "Web demo" },
+      shortDesc: {
+        ja: "青い屋根のおうちと花いっぱいの庭で、模様替えと着せ替えを楽しもう。",
+        en: "Decorate a blue-roofed cottage and its flower garden, then pick an outfit to match."
+      },
+      desc: {
+        ja: "家具は12種類、衣装は3種類。家具を選んで床や庭をタップすると置けます。女の子と白猫も好きな場所に動かして、お気に入りの一枚を撮ってみてください。配置と衣装はブラウザに自動保存されます。",
+        en: "Choose from 12 furnishings and three outfits. Tap to place furniture, move the girl and her white kitten, and take a photo. Your layout and outfit are saved in this browser. The game is in Japanese."
+      },
+      metaTag: { ja: "無料・ブラウザでプレイ", en: "Free · Play in browser" },
+      primaryAction: {
+        label: { ja: "無料で遊ぶ", en: "Play for free" },
+        href: "loveteri/",
+        external: false
+      },
+      secondaryActions: [],
+      legalLinks: []
+    },
+    {
       id: "viewer3776win",
       category: "windows",
       monogram: "VW",
