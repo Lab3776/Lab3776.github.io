@@ -90,8 +90,8 @@ window.Lab3776Catalog = (function () {
         en: "Decorate a blue-roofed cottage and its flower garden, then pick an outfit to match."
       },
       desc: {
-        ja: "家具は12種類、衣装は3種類。家具を選んで床や庭をタップすると置けます。女の子と白猫も好きな場所に動かして、お気に入りの一枚を撮ってみてください。配置と衣装はブラウザに自動保存されます。",
-        en: "Choose from 12 furnishings and three outfits. Tap to place furniture, move the girl and her white kitten, and take a photo. Your layout and outfit are saved in this browser. The game is in Japanese."
+        ja: "女の子をタップして試着室へ。髪型と服は各12種類、色はそれぞれ10色で、組み合わせは14,400通り。家具を選ぶと置けるマスが表示されます。白猫と一緒にお気に入りの一枚を撮ってみてください。配置と衣装はブラウザに自動保存されます。",
+        en: "Tap the girl to try 12 hairstyles and 12 outfits in 10 colors each, for 14,400 combinations. Pick a furnishing to see where it fits, then take a photo with the white kitten. Your layout and look are saved in this browser. The game is in Japanese."
       },
       metaTag: { ja: "無料・ブラウザでプレイ", en: "Free · Play in browser" },
       primaryAction: {

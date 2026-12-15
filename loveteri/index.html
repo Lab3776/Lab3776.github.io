@@ -35,10 +35,11 @@ for(const name of ['touchstart','touchmove','touchend','touchcancel']){
 }
 function failed(e){console.error(e);document.querySelector('#info').textContent=location.protocol==='file:'?'フォルダの試遊用バッチから開いてください。':'読み込めませんでした。ページを再読み込みしてください。'}
 const loader=document.createElement('script');
-loader.src='./Build/loveteri.loader.js';loader.onerror=failed;
+const revision='?v=36ce807';
+loader.src='./Build/loveteri.loader.js'+revision;loader.onerror=failed;
 loader.onload=()=>createUnityInstance(stage,{
- dataUrl:'./Build/loveteri.data.unityweb',frameworkUrl:'./Build/loveteri.framework.js.unityweb',
- codeUrl:'./Build/loveteri.wasm.unityweb',streamingAssetsUrl:'./StreamingAssets',
+ dataUrl:'./Build/loveteri.data.unityweb'+revision,frameworkUrl:'./Build/loveteri.framework.js.unityweb'+revision,
+ codeUrl:'./Build/loveteri.wasm.unityweb'+revision,streamingAssetsUrl:'./StreamingAssets',
  companyName:'Lab3776',productName:'LoveInterior',productVersion:'0.1',devicePixelRatio:Math.min(2,window.devicePixelRatio||1)
 },n=>document.querySelector('progress').value=n).then(u=>{loading.remove();stage.focus()}).catch(failed);
 document.body.appendChild(loader);
