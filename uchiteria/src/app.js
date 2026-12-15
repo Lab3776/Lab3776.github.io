@@ -1834,16 +1834,26 @@ function updateGhost(x,z){
 
 /* ============ pointer handling (pan/scroll + orbit + pinch + furniture preview) ============ */
 const pointers=new Map();
-let dragMoved=0, downTime=0, pinchDist=0, lastPX=0, lastPY=0, dragButton=0;
+let downTime=0, pinchDist=0, lastPX=0, lastPY=0, dragButton=0;
+let downX=0, downY=0, downType="touch", dragStarted=false, tapCancelled=false;
+// Tap/click is judged by displacement from the press point, not by the
+// accumulated path length: a real mouse click jitters a few px back and
+// forth, which used to exceed the old path-length budget and get treated
+// as a camera drag instead of a click.
+const tapSlop=()=>downType==="mouse"?12:10;
 canvas.addEventListener("contextmenu",e=>e.preventDefault());
 canvas.addEventListener("pointerdown",e=>{
   canvas.setPointerCapture(e.pointerId);
   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pointers.size===1){ dragMoved=0; downTime=performance.now(); lastPX=e.clientX; lastPY=e.clientY; dragButton=e.button||0; }
+  if(pointers.size===1){
+    downTime=performance.now(); lastPX=downX=e.clientX; lastPY=downY=e.clientY;
+    dragButton=e.button||0; downType=e.pointerType||"touch";
+    dragStarted=false; tapCancelled=dragButton!==0;
+  }
   if(pointers.size===2){
     const pts=[...pointers.values()];
     pinchDist=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
-    dragMoved=999;
+    tapCancelled=true;
   }
 });
 canvas.addEventListener("pointermove",e=>{
@@ -1880,8 +1890,8 @@ canvas.addEventListener("pointermove",e=>{
   }
   const dx=e.clientX-lastPX, dy=e.clientY-lastPY;
   lastPX=e.clientX; lastPY=e.clientY;
-  dragMoved+=Math.abs(dx)+Math.abs(dy);
-  if(dragMoved>7){
+  if(Math.hypot(e.clientX-downX,e.clientY-downY)>tapSlop()) dragStarted=true;
+  if(dragStarted){
     camAnim=null;
     if(G.view==="in"){
       const doOrbit = (cam.inDragMode==="orbit") || dragButton===2;
@@ -1901,7 +1911,12 @@ canvas.addEventListener("pointermove",e=>{
   }
 });
 canvas.addEventListener("pointerup",e=>{
-  const wasTap=pointers.size===1 && dragMoved<=7 && performance.now()-downTime<600;
+  // A mouse click counts however long the button was held; only touch
+  // keeps a duration limit so long-press stays distinct from tap.
+  const maxMs=downType==="mouse"?Infinity:600;
+  const wasTap=pointers.size===1 && !tapCancelled && !dragStarted &&
+    Math.hypot(e.clientX-downX,e.clientY-downY)<=tapSlop() &&
+    performance.now()-downTime<maxMs;
   pointers.delete(e.pointerId);
   if(wasTap) handleTap(e.clientX,e.clientY);
 });
