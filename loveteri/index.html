@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>らぶてり ｜ ラブインテリア 無料体験版</title>
+<title>らぶてり｜無料体験版</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fceeea;color:#734f64;display:grid;place-items:center;overflow:hidden;height:100dvh;font:700 16px Meiryo,sans-serif}
@@ -12,7 +12,7 @@ progress{margin:30px auto;accent-color:#df80a3;width:230px}
 #info{max-width:80vw}
 </style></head>
 <body><canvas id="stage" tabindex="0" aria-label="らぶてり 家具を置いて楽しむお庭とお部屋"></canvas>
-<div id="loading"><h1>らぶてり</h1>ラブインテリア<progress value="0"></progress><div id="info">お庭を準備しています…</div></div>
+<div id="loading"><h1>らぶてり</h1><progress value="0"></progress><div id="info">お庭を準備しています…</div></div>
 <script>
 const stage=document.querySelector('#stage'),loading=document.querySelector('#loading');
 // Use one pointer for decoration gestures, even on browsers with multiple touches.
@@ -47,7 +47,7 @@ for(const name of ['touchstart','touchmove','touchend','touchcancel']){
 function failed(e){console.error(e);document.querySelector('#info').textContent=location.protocol==='file:'?'フォルダの試遊用バッチから開いてください。':'読み込めませんでした。ページを再読み込みしてください。'}
 const loader=document.createElement('script');
 // Keep the IndexedDB save URL stable while refreshing all four build files together.
-const asset=path=>path.startsWith('blob:')?path:path+'?v=salon-1';
+const asset=path=>path.startsWith('blob:')?path:path+'?v=lawn-1';
 loader.src=asset('./Build/loveteri.loader.js');loader.onerror=failed;
 loader.onload=()=>createUnityInstance(stage,{
  dataUrl:asset('./Build/loveteri.data.unityweb'),frameworkUrl:asset('./Build/loveteri.framework.js.unityweb'),
