@@ -1768,6 +1768,13 @@ function raycastAt(cx,cy,objects){
 
 /* ============ tent placement (accounts for future castle expansion!) ============ */
 let ghost=null, ghostPos=null, ghostValid=false, ghostProblem=null;
+// Once the player clicks/taps a valid spot, the ghost is locked there.
+// Without this, mouse hover keeps dragging the ghost along, so moving
+// the mouse down to the confirm button crosses sea/invalid ground and
+// disables the button before it can be clicked (touch has no hover,
+// which is why this only broke mouse placement).
+let ghostLocked=false;
+let lastPlaceToolbarKey="";
 function makeGhost(){
   if(ghost) scene.remove(ghost);
   ghost=new THREE.Group();
@@ -1829,7 +1836,11 @@ function updateGhost(x,z){
   ghost.userData.ring.material.color.setHex(c);
   ghost.userData.castleRing.material.color.setHex(ghostValid?0xfff3c4:0xe2604f);
   ghost.userData.tm.material.emissive.setHex(ghostValid?0xf2a65a:0xe2604f);
-  refreshToolbar();
+  // Hover fires this on every pointermove; rebuilding the toolbar DOM
+  // each time is wasteful and can replace the confirm button under the
+  // cursor. Only refresh when the toolbar-visible state changes.
+  const key=G.mode+"|"+ghostValid+"|"+ghostProblem+"|"+ghostLocked;
+  if(key!==lastPlaceToolbarKey){ lastPlaceToolbarKey=key; refreshToolbar(); }
 }
 
 /* ============ pointer handling (pan/scroll + orbit + pinch + furniture preview) ============ */
@@ -1843,10 +1854,12 @@ let downX=0, downY=0, downType="touch", dragStarted=false, tapCancelled=false;
 const tapSlop=()=>downType==="mouse"?12:10;
 canvas.addEventListener("contextmenu",e=>e.preventDefault());
 canvas.addEventListener("pointerdown",e=>{
-  canvas.setPointerCapture(e.pointerId);
+  try{ canvas.setPointerCapture(e.pointerId); }catch(_){ /* inactive pointer */ }
   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pointers.size===1){
-    downTime=performance.now(); lastPX=downX=e.clientX; lastPY=downY=e.clientY;
+    // Event timestamps, not handler time: a slow frame between down/up
+    // handler runs must not turn a quick tap into a "long press".
+    downTime=e.timeStamp; lastPX=downX=e.clientX; lastPY=downY=e.clientY;
     dragButton=e.button||0; downType=e.pointerType||"touch";
     dragStarted=false; tapCancelled=dragButton!==0;
   }
@@ -1859,7 +1872,7 @@ canvas.addEventListener("pointerdown",e=>{
 canvas.addEventListener("pointermove",e=>{
   if(!pointers.has(e.pointerId)){
     if(e.pointerType==="mouse"){
-      if(G.mode==="place" && island){
+      if(G.mode==="place" && island && !ghostLocked){
         const hit=raycastAt(e.clientX,e.clientY,[island.terrain,island.sea].filter(Boolean));
         if(hit) updateGhost(hit.point.x,hit.point.z);
       }else if(G.view==="in" && (placingFurn||movingFid)){
@@ -1916,7 +1929,7 @@ canvas.addEventListener("pointerup",e=>{
   const maxMs=downType==="mouse"?Infinity:600;
   const wasTap=pointers.size===1 && !tapCancelled && !dragStarted &&
     Math.hypot(e.clientX-downX,e.clientY-downY)<=tapSlop() &&
-    performance.now()-downTime<maxMs;
+    e.timeStamp-downTime<maxMs;
   pointers.delete(e.pointerId);
   if(wasTap) handleTap(e.clientX,e.clientY);
 });
@@ -1942,6 +1955,8 @@ function handleTap(cx,cy){
   if(G.mode==="place"){
     const hit=raycastAt(cx,cy,[island.terrain,island.sea].filter(Boolean));
     if(hit){
+      // Click/tap fixes the candidate spot; hover no longer moves it.
+      ghostLocked=!tentPlacementProblem(hit.point.x,hit.point.z);
       updateGhost(hit.point.x,hit.point.z);
       if(ghostProblem) toast(ghostProblem,3400);
       else $("toast").classList.remove("show");
@@ -2059,14 +2074,15 @@ function refreshToolbar(){
   if(G.mode==="place"){
     add("🎲 別の島にする","",()=>{
       G.seed=Math.floor(Math.random()*1e9);
-      buildIslandRetry(G.seed); makeGhost(); ghostPos=null; ghostProblem=null; ghostValid=false;
+      buildIslandRetry(G.seed); makeGhost(); ghostPos=null; ghostProblem=null; ghostValid=false; ghostLocked=false; lastPlaceToolbarKey="";
       refreshToolbar();
       toast("新しい島ができた！");
     });
     add(ghostPos?(ghostValid?"⛺ ここに決める":"ここには置けない…"):"⛺ 置く場所をタップ",
         "primary",confirmTent, !ghostPos||!ghostValid);
-    setHint(ghostProblem ||
-      "好きな場所をタップ（外側の薄い輪は将来のお城の広さ目安）");
+    setHint(ghostProblem || (ghostLocked
+      ? "この場所でよければ「⛺ ここに決める」を押してね（別の場所をクリック／タップで変更）"
+      : "好きな場所をクリック／タップ（外側の薄い輪は将来のお城の広さ目安）"));
     return;
   }
   if(G.view==="out"){
@@ -2097,6 +2113,7 @@ function confirmTent(){
     G.home=null;
     if(island.markerGroup) island.markerGroup.visible=true;
     makeGhost();
+    ghostLocked=!!ghostPos;
     if(ghostPos) updateGhost(ghostPos.x,ghostPos.z);
     toast("うまくいかなかった…もう一度ためしてね");
     return;
@@ -2800,6 +2817,7 @@ function startLoopOnce(){
 }
 function initFresh(){
   G.mode="place"; G.view="out"; G.home=null;
+  ghostLocked=false; lastPlaceToolbarKey="";
   buildIslandRetry(G.seed);
   makeGhost();
   if(island.candidates && island.candidates.length){
