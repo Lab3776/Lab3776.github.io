@@ -1,6 +1,7 @@
-/* うちてりあ セーブデータ検証ユーティリティ
+/* うちてりあ セーブデータ検証・移行ユーティリティ
    ブラウザでは window.UchiteriaSave、Node では module.exports として使える。
-   セーブ形式は従来どおり（localStorageキー ningiyou-no-ouchi-save-v2 の中身）。 */
+   セーブ形式は localStorage キー ningiyou-no-ouchi-save-v2 の中身。
+   stageVersion 未設定の旧7段階セーブは、読み込み時に新10段階へ自動移行する。 */
 (function (root, factory) {
   "use strict";
   var api = factory();
@@ -9,18 +10,32 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
+  var CURRENT_STAGE_VERSION = 2;
+  var LEGACY_STAGE_MAP = [0, 1, 2, 3, 4, 6, 9];
+
   function isFiniteNumber(v) { return typeof v === "number" && isFinite(v); }
   function isNonNegNumber(v) { return isFiniteNumber(v) && v >= 0; }
 
+  function migrateStageIndex(stage, stageVersion, stageCount) {
+    var st = isFiniteNumber(stage) ? Math.floor(stage) : 0;
+    if (!stageVersion || stageVersion < CURRENT_STAGE_VERSION) {
+      if (st >= 0 && st < LEGACY_STAGE_MAP.length) st = LEGACY_STAGE_MAP[st];
+    }
+    var maxSt = (stageCount || 10) - 1;
+    if (st < 0) st = 0;
+    if (st > maxSt) st = maxSt;
+    return st;
+  }
+
   /* data がうちてりあのセーブとして妥当か検証する。
-     opts: { charIds:[], petIds:[], furnIds:[], stageCount:number }
-     戻り値: { ok:true } または { ok:false, error:"理由" } */
+     opts: { charIds:[], petIds:[], furnIds:[], stageCount:number, stageFloors:number[] }
+     戻り値: { ok:true, migratedStage?:number } または { ok:false, error:"理由" } */
   function validateSaveData(data, opts) {
     opts = opts || {};
     var charIds = opts.charIds || null;
     var petIds = opts.petIds || null;
     var furnIds = opts.furnIds || null;
-    var stageCount = opts.stageCount || 7;
+    var stageCount = opts.stageCount || 10;
     var stageFloors = opts.stageFloors || null;
 
     if (!data || typeof data !== "object" || Array.isArray(data))
@@ -33,11 +48,20 @@
       return { ok: false, error: "おうちの場所の情報がありません" };
     if (data.home.ry !== undefined && !isFiniteNumber(data.home.ry))
       return { ok: false, error: "おうちの向きの情報が壊れています" };
+
+    var sv = data.stageVersion;
+    if (sv !== undefined && (!isFiniteNumber(sv) || sv < 1 || Math.floor(sv) !== sv))
+      return { ok: false, error: "セーブのバージョン情報が壊れています" };
+
+    var rawStageCount = (!sv || sv < CURRENT_STAGE_VERSION) ? LEGACY_STAGE_MAP.length : stageCount;
     if (data.stage !== undefined &&
-        (!isFiniteNumber(data.stage) || data.stage < 0 || data.stage >= stageCount ||
+        (!isFiniteNumber(data.stage) || data.stage < 0 || data.stage >= rawStageCount ||
          Math.floor(data.stage) !== data.stage))
       return { ok: false, error: "おうちの段階の情報が壊れています" };
-    var maxFloor = stageFloors && stageFloors[data.stage || 0] ? stageFloors[data.stage || 0] - 1 : 1;
+
+    var effStage = migrateStageIndex(data.stage || 0, sv, stageCount);
+    var maxFloor = stageFloors && stageFloors[effStage] ? stageFloors[effStage] - 1 : 2;
+
     if (!Array.isArray(data.residents) || data.residents.length === 0)
       return { ok: false, error: "家族の情報がありません" };
     if (data.residents.length > 50)
@@ -65,7 +89,9 @@
             (furnIds && furnIds.indexOf(f.type) < 0) ||
             !isFiniteNumber(f.x) || !isFiniteNumber(f.z))
           return { ok: false, error: "家具の情報が壊れています" };
-        if (f.floor !== undefined && (f.floor !== 0 && f.floor !== 1 || f.floor > maxFloor))
+        if (f.floor !== undefined &&
+            (!isFiniteNumber(f.floor) || Math.floor(f.floor) !== f.floor ||
+             f.floor < 0 || f.floor > maxFloor))
           return { ok: false, error: "家具の階の情報が壊れています" };
         if (f.rot !== undefined && !isFiniteNumber(f.rot))
           return { ok: false, error: "家具の向きの情報が壊れています" };
@@ -83,7 +109,7 @@
       return { ok: false, error: "時刻の情報が壊れています" };
     if (data.day !== undefined && (!isFiniteNumber(data.day) || data.day < 1))
       return { ok: false, error: "日数の情報が壊れています" };
-    return { ok: true };
+    return { ok: true, migratedStage: effStage };
   }
 
   /* テキスト（書き出し文字列・ファイル内容）を検証付きで読み取る。
@@ -96,8 +122,18 @@
     catch (e) { return { ok: false, error: "JSONとして読めませんでした。書き出した文字列をそのまま貼り付けてください" }; }
     var v = validateSaveData(data, opts);
     if (!v.ok) return v;
+    if (!data.stageVersion || data.stageVersion < CURRENT_STAGE_VERSION) {
+      data.stage = v.migratedStage;
+      data.stageVersion = CURRENT_STAGE_VERSION;
+    }
     return { ok: true, data: data };
   }
 
-  return { validateSaveData: validateSaveData, parseSaveText: parseSaveText };
+  return {
+    CURRENT_STAGE_VERSION: CURRENT_STAGE_VERSION,
+    LEGACY_STAGE_MAP: LEGACY_STAGE_MAP,
+    migrateStageIndex: migrateStageIndex,
+    validateSaveData: validateSaveData,
+    parseSaveText: parseSaveText
+  };
 });
