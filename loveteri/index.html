@@ -5,8 +5,7 @@
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fceeea;color:#734f64;display:grid;place-items:center;overflow:hidden;height:100dvh;font:700 16px Meiryo,sans-serif}
-canvas{width:min(100vw,177.7778dvh);height:min(100dvh,56.25vw);touch-action:none;outline:none;display:block}
-@media(max-aspect-ratio:1/1){canvas{width:100vw;height:100dvh}}
+canvas{width:100vw;height:100dvh;touch-action:none;outline:none;display:block;scroll-padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #loading{position:absolute;text-align:center;background:radial-gradient(ellipse,#fffaf0,#fceeea);inset:0;display:grid;place-content:center}
 h1{font-size:48px;margin:0;color:#da658e;text-shadow:2px 3px white}
 progress{margin:30px auto;accent-color:#df80a3;width:230px}
@@ -18,11 +17,23 @@ progress{margin:30px auto;accent-color:#df80a3;width:230px}
 const stage=document.querySelector('#stage'),loading=document.querySelector('#loading');
 // Use one pointer for decoration gestures, even on browsers with multiple touches.
 // Unity 6000.7.0f1's native touch callback can raise a WebAssembly SuspendError.
-let active=null;
+let active=null, distance=0;
 for(const name of ['touchstart','touchmove','touchend','touchcancel']){
  window.addEventListener(name,e=>{
    if(e.target!==stage)return;
    e.preventDefault();e.stopImmediatePropagation();
+   if(e.touches.length>=2){
+     const [a,b]=e.touches, d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+     if(distance && d)stage.pinch=(stage.pinch||1)*d/distance;
+     distance=d;
+     if(active!==null){
+       stage.abortDrag=true;
+       stage.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,view:window,button:0}));
+       active=null;
+     }
+     return;
+   }
+   distance=0;
    if(name==='touchstart' && active===null)active=e.changedTouches[0].identifier;
    const finger=Array.from(e.changedTouches).find(t=>t.identifier===active);
    if(!finger)return;
@@ -35,11 +46,12 @@ for(const name of ['touchstart','touchmove','touchend','touchcancel']){
 }
 function failed(e){console.error(e);document.querySelector('#info').textContent=location.protocol==='file:'?'フォルダの試遊用バッチから開いてください。':'読み込めませんでした。ページを再読み込みしてください。'}
 const loader=document.createElement('script');
-const revision='?v=36ce807';
-loader.src='./Build/loveteri.loader.js'+revision;loader.onerror=failed;
+// Keep the IndexedDB save URL stable while refreshing all four build files together.
+const asset=path=>path.startsWith('blob:')?path:path+'?v=salon-1';
+loader.src=asset('./Build/loveteri.loader.js');loader.onerror=failed;
 loader.onload=()=>createUnityInstance(stage,{
- dataUrl:'./Build/loveteri.data.unityweb'+revision,frameworkUrl:'./Build/loveteri.framework.js.unityweb'+revision,
- codeUrl:'./Build/loveteri.wasm.unityweb'+revision,streamingAssetsUrl:'./StreamingAssets',
+ dataUrl:asset('./Build/loveteri.data.unityweb'),frameworkUrl:asset('./Build/loveteri.framework.js.unityweb'),
+ codeUrl:asset('./Build/loveteri.wasm.unityweb'),streamingAssetsUrl:'./StreamingAssets',
  companyName:'Lab3776',productName:'LoveInterior',productVersion:'0.1',devicePixelRatio:Math.min(2,window.devicePixelRatio||1)
 },n=>document.querySelector('progress').value=n).then(u=>{loading.remove();stage.focus()}).catch(failed);
 document.body.appendChild(loader);
