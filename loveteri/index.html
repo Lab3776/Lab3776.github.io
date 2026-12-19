@@ -47,7 +47,7 @@ for(const name of ['touchstart','touchmove','touchend','touchcancel']){
 function failed(e){console.error(e);document.querySelector('#info').textContent=location.protocol==='file:'?'フォルダの試遊用バッチから開いてください。':'読み込めませんでした。ページを再読み込みしてください。'}
 const loader=document.createElement('script');
 // Keep the IndexedDB save URL stable while refreshing all four build files together.
-const asset=path=>path.startsWith('blob:')?path:path+'?v=walk-v10-4';
+const asset=path=>path.startsWith('blob:')?path:path+'?v=wardrobe-1';
 loader.src=asset('./Build/loveteri.loader.js');loader.onerror=failed;
 loader.onload=()=>createUnityInstance(stage,{
  dataUrl:asset('./Build/loveteri.data.unityweb'),frameworkUrl:asset('./Build/loveteri.framework.js.unityweb'),
