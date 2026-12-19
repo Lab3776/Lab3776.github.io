@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T18:46:48+09:00",
+  "updated_at": "2026-12-19T13:41:00+09:00",
   "standard_cost_rule": {
     "version": "0.2",
     "currency": "USD",
@@ -984,6 +984,30 @@
       "active": true,
       "effective_from": "2026-12-01",
       "source_url": "https://blog.google/intl/ja-jp/company-news/technology/gemini-4-carbon/"
+    },
+    {
+      "model_id": "google-gemini-helium-xhigh",
+      "provider": "Gemini Developer API",
+      "input_usd_per_million_tokens": 1.5,
+      "output_usd_per_million_tokens": 7.5,
+      "cached_input_usd_per_million_tokens": 0.075,
+      "free_tier": null,
+      "active": true,
+      "effective_from": "2026-12-18",
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "note": "Gemini app rolling out for all users; API free tier not verified. Cached rate from Artificial Analysis release article."
+    },
+    {
+      "model_id": "meta-muse-ember-1-1-max",
+      "provider": "Meta Model API",
+      "input_usd_per_million_tokens": 0.07,
+      "output_usd_per_million_tokens": 0.35,
+      "cached_input_usd_per_million_tokens": 0.002,
+      "free_tier": false,
+      "active": true,
+      "effective_from": "2026-12-16",
+      "source_url": "https://dev.meta.ai/products/meta-model-api",
+      "note": "Standard rate verified 2026-12-19; in effect by 2026-12-16 per https://aitokencost.dev/models/muse-ember-1.1/. No long-context premium. Introductory zero-price period not treated as regular pricing."
     }
   ]
 }

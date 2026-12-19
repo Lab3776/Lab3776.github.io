@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "scale_id": "amp-scale-v1",
-  "updated_at": "2026-12-12T18:46:48+09:00",
+  "updated_at": "2026-12-19T13:41:00+09:00",
   "frozen_at": "2026-11-24T18:36:00+09:00",
   "current_reference": {
     "benchmark": "Artificial Analysis Intelligence Index",
@@ -239,6 +239,176 @@
         "methodology_url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
         "note_ja": "v5.0.2はTerminal-Bench 4.1とFrontierCode採点の変更を含む。旧DBのv5.0.1値と現行v5.0.2の同一推論profileの整数表示8ペアで差0〜1点（7一致）。この範囲の暫定恒等接続として係数1,0を固定し、推定表示する。全モデル・全精度で同等とは仮定しない。既存基準・既存変換は不変。",
         "note_en": "v5.0.2 changes Terminal-Bench and FrontierCode grading. Eight matched reasoning profiles from stored v5.0.1 and current rounded v5.0.2 scores differ by 0–1 point (seven identical). Use a provisional identity bridge (1,0) with estimated display; this does not establish equivalence for all models or unrounded scores. Existing anchor and transforms remain unchanged."
+      },
+      "5.1": {
+        "type": "logit_linear",
+        "a": 1.0295439003145432,
+        "b": 0.14967887990049408,
+        "is_estimated": true,
+        "frozen": true,
+        "provisional": true,
+        "pair_count": 14,
+        "covered_from_range": [
+          6,
+          62
+        ],
+        "covered_to_range": [
+          6,
+          65
+        ],
+        "fit_stats": {
+          "train_mae_v5_points": 0.7580673813345102,
+          "train_rmse_v5_points": 0.9166062507318256,
+          "train_max_err_v5_points": 1.8281420596761784,
+          "loocv_mae_v5_points": 0.9083180167438802,
+          "loocv_rmse_v5_points": 1.0829349471993657,
+          "loocv_max_err_v5_points": 2.1180738351146786
+        },
+        "calibration_pairs": [
+          {
+            "model_id": "meta-muse-glimmer-high",
+            "model_name": "Muse Glimmer high",
+            "from_score": 6,
+            "to_score": 6,
+            "target_source_version": "5.0.1",
+            "target_adopted_score": 6,
+            "source_url": "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5",
+            "target_evaluation_at": "2026-11-20T22:41:00+09:00"
+          },
+          {
+            "model_id": "openai-gpt-6-luna-max",
+            "model_name": "GPT-6 Luna max",
+            "from_score": 24,
+            "to_score": 28,
+            "target_source_version": "5.0.1",
+            "target_adopted_score": 28,
+            "source_url": "https://artificialanalysis.ai/models/gpt-6-luna",
+            "target_evaluation_at": "2026-11-16T23:42:00+09:00"
+          },
+          {
+            "model_id": "mistral-large-4-high",
+            "model_name": "Mistral Large 4 high",
+            "from_score": 24,
+            "to_score": 26,
+            "target_source_version": "5.0.1",
+            "target_adopted_score": 26,
+            "source_url": "https://artificialanalysis.ai/models/mistral-large-4",
+            "target_evaluation_at": "2026-11-24T18:36:00+09:00"
+          },
+          {
+            "model_id": "meta-muse-ember-1-1-max",
+            "model_name": "Muse Ember 1.1 max",
+            "from_score": 37,
+            "to_score": 41,
+            "target_source_version": "5.0.2",
+            "target_adopted_score": 41,
+            "source_url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+            "target_evaluation_at": "2026-12-12T18:46:48+09:00"
+          },
+          {
+            "model_id": "meta-muse-wonder-max",
+            "model_name": "Muse Wonder max",
+            "from_score": 40,
+            "to_score": 44,
+            "target_source_version": "5.0.1",
+            "target_adopted_score": 44,
+            "source_url": "https://artificialanalysis.ai/models/muse-wonder",
+            "target_evaluation_at": "2026-11-18T23:34:00+09:00"
+          },
+          {
+            "model_id": "kimi-kimi-k3-1-pro-max",
+            "model_name": "Kimi K3.1 Pro max",
+            "from_score": 43,
+            "to_score": 47,
+            "target_source_version": "5.0.1",
+            "target_adopted_score": 47,
+            "source_url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+            "target_evaluation_at": "2026-11-18T23:34:00+09:00"
+          },
+          {
+            "model_id": "meta-muse-wonder-full-max",
+            "model_name": "Muse Wonder Full max",
+            "from_score": 46,
+            "to_score": 50,
+            "target_source_version": "5.0.1",
+            "target_adopted_score": 50,
+            "source_url": "https://artificialanalysis.ai/models/muse-wonder-full",
+            "target_evaluation_at": "2026-11-18T23:34:00+09:00"
+          },
+          {
+            "model_id": "google-gemini-4-hydrogen-xhigh",
+            "model_name": "Gemini 4 Hydrogen xhigh",
+            "from_score": 50,
+            "to_score": 54,
+            "target_source_version": "5.0.1",
+            "target_adopted_score": 54,
+            "source_url": "https://artificialanalysis.ai/articles/gemini-helium",
+            "target_evaluation_at": "2026-11-16T23:42:00+09:00"
+          },
+          {
+            "model_id": "openai-gpt-6-2-sol-max",
+            "model_name": "GPT-6.2 Sol max",
+            "from_score": 54,
+            "to_score": 57,
+            "target_source_version": "5.0.1",
+            "target_adopted_score": 57,
+            "source_url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+            "target_evaluation_at": "2026-11-18T23:29:00+09:00"
+          },
+          {
+            "model_id": "google-gemini-4-carbon-high",
+            "model_name": "Gemini 4 Carbon high",
+            "from_score": 55,
+            "to_score": 60,
+            "target_source_version": "5.0.1",
+            "target_adopted_score": 60,
+            "source_url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+            "target_evaluation_at": "2026-11-16T23:42:00+09:00"
+          },
+          {
+            "model_id": "anthropic-claude-opus-5-5-max",
+            "model_name": "Claude Opus 5.5 max",
+            "from_score": 55,
+            "to_score": 59,
+            "target_source_version": "5.0.1",
+            "target_adopted_score": 59,
+            "source_url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+            "target_evaluation_at": "2026-11-16T23:42:00+09:00"
+          },
+          {
+            "model_id": "google-gemini-4-neon-xhigh",
+            "model_name": "Gemini 4 Neon xhigh",
+            "from_score": 59,
+            "to_score": 61,
+            "target_source_version": "5.0.1",
+            "target_adopted_score": 61,
+            "source_url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+            "target_evaluation_at": "2026-11-20T22:41:00+09:00"
+          },
+          {
+            "model_id": "openai-gpt-6-3-astra-max",
+            "model_name": "GPT-6.3 Astra max",
+            "from_score": 61,
+            "to_score": 64,
+            "target_source_version": "5.0.2",
+            "target_adopted_score": 64,
+            "source_url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+            "target_evaluation_at": "2026-12-12T18:46:48+09:00"
+          },
+          {
+            "model_id": "anthropic-claude-fable-5-2-max",
+            "model_name": "Claude Fable 5.2 max",
+            "from_score": 62,
+            "to_score": 65,
+            "target_source_version": "5.0.1",
+            "target_adopted_score": 65,
+            "source_url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+            "target_evaluation_at": "2026-11-18T23:34:00+09:00"
+          }
+        ],
+        "methodology_url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+        "note_ja": "v5.1はFrontierPhysicsへの置換、AutomationBench-AA/GDP.pdfの改版を含む。既存DB採用スコアと新版公開整数値の同一profile 14組を固定v5.0.1ロジット座標へ最小二乗接続。うち2組は既存v5.0.2暫定接続経由。丸め、測定時点差、標本偏りを含むため暫定推定。LOOCVは標本内診断であり独立検証ではない。旧基準と旧評価は変更しない。",
+        "note_en": "v5.1 replaces CritPt with FrontierPhysics and updates AutomationBench-AA and GDP.pdf. Least-squares logit bridge from 14 matched published rounded v5.1 profiles to the existing fixed v5.0.1 coordinate, including two via the existing provisional v5.0.2 bridge. Provisional due to rounding, measurement dates and sample selection; LOOCV is an internal diagnostic, not independent validation. Existing anchor and evaluations unchanged."
       }
     }
   }

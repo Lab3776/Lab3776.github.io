@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T18:46:48+09:00",
+  "updated_at": "2026-12-19T13:41:00+09:00",
   "entries": [
     {
       "id": "registration-anthropic-claude-sonnet-5-5-max-1",
@@ -1071,6 +1071,54 @@
       "change_en": "Standard API pricing $2/$10 → $4/$20",
       "reason_ja": "11月30日で導入特価が終了。12月1日から通常価格が発効。API価格と契約内利用枠は別。",
       "reason_en": "Introductory pricing ended November 30; standard rates effective December 1. API prices are distinct from subscription quota."
+    },
+    {
+      "id": "method-aa-v51-20261219",
+      "updated_at": "2026-12-19T13:41:00+09:00",
+      "target_id": "amp-scale-v1",
+      "target_ja": "計算方法",
+      "target_en": "Calculation method",
+      "type": "method",
+      "change_ja": "AA v5.1の暫定換算を追加。既存基準・評価は不変。",
+      "change_en": "Added provisional AA v5.1 bridge; prior anchor and evaluations unchanged.",
+      "reason_ja": "14共通profileのロジット回帰（うち2組はv5.0.2接続経由）。LOOCV MAE 0.91点。既存の凍結定数・換算は変更せず、推定は~で表示。",
+      "reason_en": "Logit fit across 14 matched profiles, including two through v5.0.2. LOOCV MAE 0.91 points. Frozen constants and previous transforms unchanged; estimates marked ~."
+    },
+    {
+      "id": "registration-google-gemini-helium-xhigh-20261219",
+      "updated_at": "2026-12-19T13:41:00+09:00",
+      "target_id": "google-gemini-helium-xhigh",
+      "target_ja": "Gemini Helium xhigh",
+      "target_en": "Gemini Helium xhigh",
+      "type": "registration",
+      "change_ja": "Gemini Helium xhighを追加（AA v5.1: 55 / 戦闘力 ~3381 / API $1.50/$7.50）。",
+      "change_en": "Registered Gemini Helium xhigh (AA v5.1: 55 / power ~3381 / API $1.50/$7.50).",
+      "reason_ja": "12月18日公開、AA実測とGoogle公式価格を確認。",
+      "reason_en": "December 18 release, measured score and official Google pricing confirmed."
+    },
+    {
+      "id": "registration-meta-muse-glimmer-1-5-xhigh-20261219",
+      "updated_at": "2026-12-19T13:41:00+09:00",
+      "target_id": "meta-muse-glimmer-1-5-xhigh",
+      "target_ja": "Muse Glimmer 1.5 xhigh",
+      "target_en": "Muse Glimmer 1.5 xhigh",
+      "type": "registration",
+      "change_ja": "Muse Glimmer 1.5 xhighを追加（AA v5.1: 31 / 戦闘力 ~1206）。",
+      "change_en": "Registered Muse Glimmer 1.5 xhigh (AA v5.1: 31 / power ~1206).",
+      "reason_ja": "12月18日公開、AA実測とオープンウェイト公開を確認。API価格は未確認。",
+      "reason_en": "December 18 release, measured score and open weights confirmed; hosted pricing unverified."
+    },
+    {
+      "id": "price-meta-muse-ember-1-1-max-20261219",
+      "updated_at": "2026-12-19T13:41:00+09:00",
+      "target_id": "meta-muse-ember-1-1-max",
+      "target_ja": "Muse Ember 1.1 max",
+      "target_en": "Muse Ember 1.1 max",
+      "type": "price",
+      "change_ja": "正式API価格 $0.07/$0.35 を登録（標準コスト$0.14）。",
+      "change_en": "Registered standard API pricing $0.07/$0.35 (standard cost $0.14).",
+      "reason_ja": "無料キャンペーン終了後の現行価格を公式資料で確認。長文割増なし。",
+      "reason_en": "Verified current regular pricing after introductory promotion; no long-context premium."
     }
   ]
 }

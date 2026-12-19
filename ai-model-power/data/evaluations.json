@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T18:46:48+09:00",
+  "updated_at": "2026-12-19T13:41:00+09:00",
   "evaluation_method": {
     "version": "amp-scale-v1",
     "note_ja": "Artificial Analysis Intelligence Index v5.0.1 のロジット軸を恒久の基準座標として固定し、Gemini 2.5 Flash（2025年6月 / v4.3.2=13）を100とする定数凍結オッズ型換算（alpha=1.0）で現在戦闘力を算出する。v4.3.2のみ実測のモデルは16ペアの凍結ロジット線形ブリッジによる推定値（~表記）とする。",
@@ -1513,6 +1513,56 @@
           "type": "official",
           "url": "https://research.meta.ai/blog/muse-ember-1-1",
           "note": "Release / availability"
+        }
+      ]
+    },
+    {
+      "model_id": "google-gemini-helium-xhigh",
+      "evaluated_at": "2026-12-19T13:41:00+09:00",
+      "adopted_power": 55,
+      "confidence": "provisional",
+      "basis": {
+        "benchmark": "Artificial Analysis Intelligence Index",
+        "version": "5.1",
+        "observed_score": 55
+      },
+      "change_reason_ja": "AA v5.1 xhigh実測55。既存固定軸への暫定換算。GUI導線・一般向け提供と標準価格を確認。",
+      "change_reason_en": "AA v5.1 xhigh score 55. Provisional conversion to the fixed axis; general GUI access and standard pricing confirmed.",
+      "evidence": [
+        {
+          "type": "benchmark",
+          "url": "https://artificialanalysis.ai/models/gemini-helium",
+          "note": "AA Intelligence Index v5.1: 55 (xhigh)"
+        },
+        {
+          "type": "official",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "note": "Release, access and specifications"
+        }
+      ]
+    },
+    {
+      "model_id": "meta-muse-glimmer-1-5-xhigh",
+      "evaluated_at": "2026-12-19T13:41:00+09:00",
+      "adopted_power": 31,
+      "confidence": "provisional",
+      "basis": {
+        "benchmark": "Artificial Analysis Intelligence Index",
+        "version": "5.1",
+        "observed_score": 31
+      },
+      "change_reason_ja": "AA v5.1 xhigh実測31。30B Apache 2.0オープンウェイト、ローカル利用可。一般向けGUIと従量API単価は未確認。Meta公表v5.0.2=34とは版を区別。",
+      "change_reason_en": "AA v5.1 xhigh score 31. 30B Apache 2.0 open weights; local inference available. Consumer GUI and comparable hosted API rates unconfirmed. Meta-reported v5.0.2=34 is a different version.",
+      "evidence": [
+        {
+          "type": "benchmark",
+          "url": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
+          "note": "AA Intelligence Index v5.1: 31 (xhigh)"
+        },
+        {
+          "type": "official",
+          "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+          "note": "Release, access and specifications"
         }
       ]
     }
