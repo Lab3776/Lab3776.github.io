@@ -167,19 +167,6 @@ window.Lab3776Catalog = (function () {
         { label: { ja: "OSS ライセンス", en: "OSS Licenses" }, href: "monicon3776win/oss-licenses.html", external: false }
       ]
     },
-    {
-      id: "note3776win",
-      category: "windows",
-      monogram: "NT",
-      icon: "assets/icons/note3776win.png",
-      iconTransparent: true,
-      accent: "windows",
-      name: { ja: "Note3776win", en: "Note3776win" },
-      badge: { ja: "Windows", en: "Windows" },
-      shortDesc: {
-        ja: "クリップボード自動収集・見やすいMarkdown装飾・表整形を備えた常駐テキストエディタ。",
-        en: "Tray-friendly portable text editor with clipboard capture, Markdown styling, and table formatting."
-      },
       desc: {
         ja: "Clipboard 自動収集、Markdown の見やすさ、常駐利用を重視した Windows 向けテキストエディタです。インストール不要で動作し、タブ付き編集、軽量な Markdown 装飾、表整形を 1 本にまとめています。",
         en: "A portable Windows text editor focused on clipboard capture, Markdown readability, and tray-friendly workflow. It combines tabbed editing, lightweight Markdown styling, and table formatting in a single standalone package."
