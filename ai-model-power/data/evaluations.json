@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T13:41:00+09:00",
+  "updated_at": "2026-12-24T21:58:00+09:00",
   "evaluation_method": {
     "version": "amp-scale-v1",
     "note_ja": "Artificial Analysis Intelligence Index v5.0.1 のロジット軸を恒久の基準座標として固定し、Gemini 2.5 Flash（2025年6月 / v4.3.2=13）を100とする定数凍結オッズ型換算（alpha=1.0）で現在戦闘力を算出する。v4.3.2のみ実測のモデルは16ペアの凍結ロジット線形ブリッジによる推定値（~表記）とする。",
@@ -1562,6 +1562,156 @@
         {
           "type": "official",
           "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+          "note": "Release, access and specifications"
+        }
+      ]
+    },
+    {
+      "model_id": "anthropic-claude-opus-5-6-max",
+      "evaluated_at": "2026-12-24T21:58:00+09:00",
+      "adopted_power": 65,
+      "confidence": "provisional",
+      "basis": {
+        "benchmark": "Artificial Analysis Intelligence Index",
+        "version": "5.1",
+        "observed_score": 65
+      },
+      "change_reason_ja": "12月21日公開時のAA v5.1 max実測65。全有料Claudeプランで提供、標準API価格は前世代と同じ。",
+      "change_reason_en": "December 21 launch AA v5.1 max score 65. Available on all paid Claude plans; standard API pricing unchanged from predecessor.",
+      "evidence": [
+        {
+          "type": "benchmark",
+          "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+          "note": "Dated AA Intelligence Index v5.1: 65 (max)"
+        },
+        {
+          "type": "official",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "note": "Release, access and specifications"
+        }
+      ]
+    },
+    {
+      "model_id": "anthropic-claude-sonnet-5-6-max",
+      "evaluated_at": "2026-12-24T21:58:00+09:00",
+      "adopted_power": 59,
+      "confidence": "provisional",
+      "basis": {
+        "benchmark": "Artificial Analysis Intelligence Index",
+        "version": "5.1",
+        "observed_score": 59
+      },
+      "change_reason_ja": "12月21日公開時のAA v5.1 max実測59。無料Claudeの既定モデル。標準API価格は前世代と同じ。",
+      "change_reason_en": "December 21 launch AA v5.1 max score 59. Default model on free Claude; standard API pricing unchanged from predecessor.",
+      "evidence": [
+        {
+          "type": "benchmark",
+          "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+          "note": "Dated AA Intelligence Index v5.1: 59 (max)"
+        },
+        {
+          "type": "official",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "note": "Release, access and specifications"
+        }
+      ]
+    },
+    {
+      "model_id": "kimi-kimi-k3-2-flash-max",
+      "evaluated_at": "2026-12-24T21:58:00+09:00",
+      "adopted_power": 43,
+      "confidence": "provisional",
+      "basis": {
+        "benchmark": "Artificial Analysis Intelligence Index",
+        "version": "5.1",
+        "observed_score": 43
+      },
+      "change_reason_ja": "12月21日のAA v5.1公開時実測43。Web・Work・Appで提供確認。無料枠でmax profileを利用可能か未確認。12月22日公式案内ではAPIと重みは未公開のため予定価格は登録しない。",
+      "change_reason_en": "December 21 AA v5.1 launch score 43. Web, Work and app access confirmed; free access to the max profile unverified. Official December 22 guide says API and weights are not yet public; scheduled pricing excluded.",
+      "evidence": [
+        {
+          "type": "benchmark",
+          "url": "https://artificialanalysis.ai/ja/articles/kimi-k3-2-flash",
+          "note": "Dated AA Intelligence Index v5.1: 43 (max)"
+        },
+        {
+          "type": "official",
+          "url": "https://www.kimi.com/resources/kimi-k3-2-flash-pricing",
+          "note": "Release, access and specifications"
+        }
+      ]
+    },
+    {
+      "model_id": "deepseek-v4-1-flash-1214-max",
+      "evaluated_at": "2026-12-24T21:58:00+09:00",
+      "adopted_power": 38,
+      "confidence": "provisional",
+      "basis": {
+        "benchmark": "Artificial Analysis Intelligence Index",
+        "version": "5.1",
+        "observed_score": 38
+      },
+      "change_reason_ja": "12月14日公開、AA v5.1改版記事でmax 38を確認。Web・App・API・公開重みを提供。標準価格はピーク料金（オフピークは半額）。maxの無料導線は未確認。",
+      "change_reason_en": "Released December 14; max 38 in the dated AA v5.1 release article. Web, app, API and open weights available. Standard peak rates used (off-peak half price). Free access to max unverified.",
+      "evidence": [
+        {
+          "type": "benchmark",
+          "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+          "note": "Dated AA Intelligence Index v5.1: 38 (max)"
+        },
+        {
+          "type": "official",
+          "url": "https://api-docs.deepseek.com/news/news261214/",
+          "note": "Release, access and specifications"
+        }
+      ]
+    },
+    {
+      "model_id": "mistral-5-flash-max",
+      "evaluated_at": "2026-12-24T21:58:00+09:00",
+      "adopted_power": 40,
+      "confidence": "provisional",
+      "basis": {
+        "benchmark": "Artificial Analysis Intelligence Index",
+        "version": "5.0.2",
+        "observed_score": 40
+      },
+      "change_reason_ja": "12月17日公開時のAA max実測40（v5.1公開前のv5.0.2）。公開プレビュー、API・公開重み提供。通常GUIからのexact profile選択は未確認。",
+      "change_reason_en": "December 17 launch AA max score 40 (v5.0.2, before v5.1 release). Public preview, API and open weights available; exact profile selection in a normal GUI unverified.",
+      "evidence": [
+        {
+          "type": "benchmark",
+          "url": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano",
+          "note": "Dated AA Intelligence Index v5.0.2: 40 (max)"
+        },
+        {
+          "type": "official",
+          "url": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
+          "note": "Release, access and specifications"
+        }
+      ]
+    },
+    {
+      "model_id": "mistral-5-nano-max",
+      "evaluated_at": "2026-12-24T21:58:00+09:00",
+      "adopted_power": 36,
+      "confidence": "provisional",
+      "basis": {
+        "benchmark": "Artificial Analysis Intelligence Index",
+        "version": "5.0.2",
+        "observed_score": 36
+      },
+      "change_reason_ja": "12月17日公開時のAA max実測36（v5.1公開前のv5.0.2）。公開プレビュー、API・公開重み提供。通常GUIからのexact profile選択は未確認。",
+      "change_reason_en": "December 17 launch AA max score 36 (v5.0.2, before v5.1 release). Public preview, API and open weights available; exact profile selection in a normal GUI unverified.",
+      "evidence": [
+        {
+          "type": "benchmark",
+          "url": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano",
+          "note": "Dated AA Intelligence Index v5.0.2: 36 (max)"
+        },
+        {
+          "type": "official",
+          "url": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview",
           "note": "Release, access and specifications"
         }
       ]

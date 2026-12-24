@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "updated_at": "2026-12-19T13:41:00+09:00",
+  "updated_at": "2026-12-24T21:58:00+09:00",
   "models": [
     {
       "id": "openai-gpt-6-1-sol-max",
@@ -80,10 +80,10 @@
       "variant": "max",
       "provider": "DeepSeek",
       "released_at": "2026-09-10",
-      "status": "active",
+      "status": "retired",
       "free_access": false,
       "local_available": true,
-      "general_access_available": true,
+      "general_access_available": false,
       "context_window_tokens": 1000000
     },
     {
@@ -1213,10 +1213,10 @@
       "variant": "max",
       "provider": "DeepSeek",
       "released_at": "2026-10-17",
-      "status": "active",
+      "status": "retired",
       "free_access": false,
       "local_available": true,
-      "general_access_available": true,
+      "general_access_available": false,
       "context_window_tokens": 1000000
     },
     {
@@ -1262,6 +1262,78 @@
       "provider": "Meta",
       "released_at": "2026-12-18",
       "status": "active",
+      "free_access": false,
+      "local_available": true,
+      "general_access_available": false,
+      "context_window_tokens": 1000000
+    },
+    {
+      "id": "anthropic-claude-opus-5-6-max",
+      "name": "Claude Opus 5.6",
+      "variant": "max",
+      "provider": "Anthropic",
+      "released_at": "2026-12-21",
+      "status": "active",
+      "free_access": false,
+      "local_available": false,
+      "general_access_available": true,
+      "context_window_tokens": 1000000
+    },
+    {
+      "id": "anthropic-claude-sonnet-5-6-max",
+      "name": "Claude Sonnet 5.6",
+      "variant": "max",
+      "provider": "Anthropic",
+      "released_at": "2026-12-21",
+      "status": "active",
+      "free_access": true,
+      "local_available": false,
+      "general_access_available": true,
+      "context_window_tokens": 1000000
+    },
+    {
+      "id": "kimi-kimi-k3-2-flash-max",
+      "name": "Kimi K3.2 Flash",
+      "variant": "max",
+      "provider": "Kimi",
+      "released_at": "2026-12-21",
+      "status": "active",
+      "free_access": false,
+      "local_available": false,
+      "general_access_available": true,
+      "context_window_tokens": 1000000
+    },
+    {
+      "id": "deepseek-v4-1-flash-1214-max",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "variant": "max",
+      "provider": "DeepSeek",
+      "released_at": "2026-12-14",
+      "status": "active",
+      "free_access": false,
+      "local_available": true,
+      "general_access_available": true,
+      "context_window_tokens": 1000000
+    },
+    {
+      "id": "mistral-5-flash-max",
+      "name": "Mistral 5 Flash",
+      "variant": "max",
+      "provider": "Mistral",
+      "released_at": "2026-12-17",
+      "status": "preview",
+      "free_access": false,
+      "local_available": true,
+      "general_access_available": false,
+      "context_window_tokens": 1000000
+    },
+    {
+      "id": "mistral-5-nano-max",
+      "name": "Mistral 5 Nano",
+      "variant": "max",
+      "provider": "Mistral",
+      "released_at": "2026-12-17",
+      "status": "preview",
       "free_access": false,
       "local_available": true,
       "general_access_available": false,

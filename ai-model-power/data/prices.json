@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T13:41:00+09:00",
+  "updated_at": "2026-12-24T21:58:00+09:00",
   "standard_cost_rule": {
     "version": "0.2",
     "currency": "USD",
@@ -163,9 +163,10 @@
       "output_usd_per_million_tokens": 1.2,
       "cached_input_usd_per_million_tokens": 0.006,
       "free_tier": false,
-      "active": true,
+      "active": false,
       "effective_from": "2026-10-01",
-      "source_url": "https://api-docs.deepseek.com/quick_start/pricing/"
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "effective_to": "2026-12-14"
     },
     {
       "model_id": "openai-gpt-6-luna-max",
@@ -945,11 +946,12 @@
       "output_usd_per_million_tokens": 1.2,
       "cached_input_usd_per_million_tokens": 0.006,
       "free_tier": false,
-      "active": true,
+      "active": false,
       "effective_from": "2026-10-17",
       "price_note_ja": "標準（ピーク時間帯）単価を採用。オフピーク時間帯は半額（$0.15 / $0.60）。",
       "price_note_en": "Uses standard (peak) API pricing. Off-peak hours are 50% off ($0.15 / $0.60).",
-      "source_url": "https://api-docs.deepseek.com/quick_start/pricing/"
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "effective_to": "2026-12-14"
     },
     {
       "model_id": "openai-gpt-6-3-astra-max",
@@ -1008,6 +1010,63 @@
       "effective_from": "2026-12-16",
       "source_url": "https://dev.meta.ai/products/meta-model-api",
       "note": "Standard rate verified 2026-12-19; in effect by 2026-12-16 per https://aitokencost.dev/models/muse-ember-1.1/. No long-context premium. Introductory zero-price period not treated as regular pricing."
+    },
+    {
+      "model_id": "anthropic-claude-opus-5-6-max",
+      "provider": "Anthropic API",
+      "input_usd_per_million_tokens": 4,
+      "output_usd_per_million_tokens": 20,
+      "cached_input_usd_per_million_tokens": 0.2,
+      "free_tier": false,
+      "active": true,
+      "effective_from": "2026-12-21",
+      "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+      "model_id": "anthropic-claude-sonnet-5-6-max",
+      "provider": "Anthropic API",
+      "input_usd_per_million_tokens": 2,
+      "output_usd_per_million_tokens": 10,
+      "cached_input_usd_per_million_tokens": 0.1,
+      "free_tier": false,
+      "active": true,
+      "effective_from": "2026-12-21",
+      "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+      "model_id": "deepseek-v4-1-flash-1214-max",
+      "provider": "DeepSeek API",
+      "input_usd_per_million_tokens": 0.3,
+      "output_usd_per_million_tokens": 1.2,
+      "cached_input_usd_per_million_tokens": 0.006,
+      "free_tier": false,
+      "active": true,
+      "effective_from": "2026-12-14",
+      "source_url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "price_note_ja": "標準（ピーク時間帯）単価。オフピークは半額。",
+      "price_note_en": "Standard peak rates; off-peak rates are half price."
+    },
+    {
+      "model_id": "mistral-5-flash-max",
+      "provider": "Mistral API",
+      "input_usd_per_million_tokens": 0.21,
+      "output_usd_per_million_tokens": 0.6,
+      "cached_input_usd_per_million_tokens": 0.025,
+      "free_tier": false,
+      "active": true,
+      "effective_from": "2026-12-17",
+      "source_url": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview"
+    },
+    {
+      "model_id": "mistral-5-nano-max",
+      "provider": "Mistral API",
+      "input_usd_per_million_tokens": 0.105,
+      "output_usd_per_million_tokens": 0.3,
+      "cached_input_usd_per_million_tokens": 0.0125,
+      "free_tier": false,
+      "active": true,
+      "effective_from": "2026-12-17",
+      "source_url": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview"
     }
   ]
 }

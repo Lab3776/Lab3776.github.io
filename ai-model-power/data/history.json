@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T13:41:00+09:00",
+  "updated_at": "2026-12-24T21:58:00+09:00",
   "entries": [
     {
       "id": "registration-anthropic-claude-sonnet-5-5-max-1",
@@ -1119,6 +1119,102 @@
       "change_en": "Registered standard API pricing $0.07/$0.35 (standard cost $0.14).",
       "reason_ja": "無料キャンペーン終了後の現行価格を公式資料で確認。長文割増なし。",
       "reason_en": "Verified current regular pricing after introductory promotion; no long-context premium."
+    },
+    {
+      "id": "registration-anthropic-claude-opus-5-6-max-20261224",
+      "updated_at": "2026-12-24T21:58:00+09:00",
+      "target_id": "anthropic-claude-opus-5-6-max",
+      "target_ja": "Claude Opus 5.6 max",
+      "target_en": "Claude Opus 5.6 max",
+      "type": "registration",
+      "change_ja": "Claude Opus 5.6 maxを追加（AA v5.1: 65 / 戦闘力 ~5201 / API $4/$20）。",
+      "change_en": "Registered Claude Opus 5.6 max (AA v5.1: 65 / power ~5201 / API $4/$20).",
+      "reason_ja": "12月21日公開時のAA v5.1 max実測65。全有料Claudeプランで提供、標準API価格は前世代と同じ。",
+      "reason_en": "December 21 launch AA v5.1 max score 65. Available on all paid Claude plans; standard API pricing unchanged from predecessor."
+    },
+    {
+      "id": "registration-anthropic-claude-sonnet-5-6-max-20261224",
+      "updated_at": "2026-12-24T21:58:00+09:00",
+      "target_id": "anthropic-claude-sonnet-5-6-max",
+      "target_ja": "Claude Sonnet 5.6 max",
+      "target_en": "Claude Sonnet 5.6 max",
+      "type": "registration",
+      "change_ja": "Claude Sonnet 5.6 maxを追加（AA v5.1: 59 / 戦闘力 ~4000 / API $2/$10）。",
+      "change_en": "Registered Claude Sonnet 5.6 max (AA v5.1: 59 / power ~4000 / API $2/$10).",
+      "reason_ja": "12月21日公開時のAA v5.1 max実測59。無料Claudeの既定モデル。標準API価格は前世代と同じ。",
+      "reason_en": "December 21 launch AA v5.1 max score 59. Default model on free Claude; standard API pricing unchanged from predecessor."
+    },
+    {
+      "id": "registration-kimi-kimi-k3-2-flash-max-20261224",
+      "updated_at": "2026-12-24T21:58:00+09:00",
+      "target_id": "kimi-kimi-k3-2-flash-max",
+      "target_ja": "Kimi K3.2 Flash max",
+      "target_en": "Kimi K3.2 Flash max",
+      "type": "registration",
+      "change_ja": "Kimi K3.2 Flash maxを追加（AA v5.1: 43 / 戦闘力 ~2057 / 現行API価格未設定）。",
+      "change_en": "Registered Kimi K3.2 Flash max (AA v5.1: 43 / power ~2057 / no current API pricing).",
+      "reason_ja": "12月21日のAA v5.1公開時実測43。Web・Work・Appで提供確認。無料枠でmax profileを利用可能か未確認。12月22日公式案内ではAPIと重みは未公開のため予定価格は登録しない。",
+      "reason_en": "December 21 AA v5.1 launch score 43. Web, Work and app access confirmed; free access to the max profile unverified. Official December 22 guide says API and weights are not yet public; scheduled pricing excluded."
+    },
+    {
+      "id": "registration-deepseek-v4-1-flash-1214-max-20261224",
+      "updated_at": "2026-12-24T21:58:00+09:00",
+      "target_id": "deepseek-v4-1-flash-1214-max",
+      "target_ja": "DeepSeek V4.1 Flash 1214 max",
+      "target_en": "DeepSeek V4.1 Flash 1214 max",
+      "type": "registration",
+      "change_ja": "DeepSeek V4.1 Flash 1214 maxを追加（AA v5.1: 38 / 戦闘力 ~1661 / API $0.3/$1.2）。",
+      "change_en": "Registered DeepSeek V4.1 Flash 1214 max (AA v5.1: 38 / power ~1661 / API $0.3/$1.2).",
+      "reason_ja": "12月14日公開、AA v5.1改版記事でmax 38を確認。Web・App・API・公開重みを提供。標準価格はピーク料金（オフピークは半額）。maxの無料導線は未確認。",
+      "reason_en": "Released December 14; max 38 in the dated AA v5.1 release article. Web, app, API and open weights available. Standard peak rates used (off-peak half price). Free access to max unverified."
+    },
+    {
+      "id": "registration-mistral-5-flash-max-20261224",
+      "updated_at": "2026-12-24T21:58:00+09:00",
+      "target_id": "mistral-5-flash-max",
+      "target_ja": "Mistral 5 Flash max",
+      "target_en": "Mistral 5 Flash max",
+      "type": "registration",
+      "change_ja": "Mistral 5 Flash maxを追加（AA v5.0.2: 40 / 戦闘力 ~1578 / API $0.21/$0.6）。",
+      "change_en": "Registered Mistral 5 Flash max (AA v5.0.2: 40 / power ~1578 / API $0.21/$0.6).",
+      "reason_ja": "12月17日公開時のAA max実測40（v5.1公開前のv5.0.2）。公開プレビュー、API・公開重み提供。通常GUIからのexact profile選択は未確認。",
+      "reason_en": "December 17 launch AA max score 40 (v5.0.2, before v5.1 release). Public preview, API and open weights available; exact profile selection in a normal GUI unverified."
+    },
+    {
+      "id": "registration-mistral-5-nano-max-20261224",
+      "updated_at": "2026-12-24T21:58:00+09:00",
+      "target_id": "mistral-5-nano-max",
+      "target_ja": "Mistral 5 Nano max",
+      "target_en": "Mistral 5 Nano max",
+      "type": "registration",
+      "change_ja": "Mistral 5 Nano maxを追加（AA v5.0.2: 36 / 戦闘力 ~1332 / API $0.105/$0.3）。",
+      "change_en": "Registered Mistral 5 Nano max (AA v5.0.2: 36 / power ~1332 / API $0.105/$0.3).",
+      "reason_ja": "12月17日公開時のAA max実測36（v5.1公開前のv5.0.2）。公開プレビュー、API・公開重み提供。通常GUIからのexact profile選択は未確認。",
+      "reason_en": "December 17 launch AA max score 36 (v5.0.2, before v5.1 release). Public preview, API and open weights available; exact profile selection in a normal GUI unverified."
+    },
+    {
+      "id": "metadata-deepseek-v4-1-flash-max-20261224",
+      "updated_at": "2026-12-24T21:58:00+09:00",
+      "target_id": "deepseek-v4-1-flash-max",
+      "target_ja": "DeepSeek V4.1 Flash max",
+      "target_en": "DeepSeek V4.1 Flash max",
+      "type": "metadata",
+      "change_ja": "旧モデルの現行提供・API価格を終了扱いとし、過去の評価・公開重みは保持。",
+      "change_en": "Marked previous model's live access and API pricing retired; preserved historical evaluation and open weights.",
+      "reason_ja": "12月14日から公式APIのFlashは1214に置換。旧モデルの現行API価格として流用しない。",
+      "reason_en": "Official Flash API now serves 1214 from December 14; current prices must not be attributed to the previous snapshot."
+    },
+    {
+      "id": "metadata-deepseek-v4-1-flash-1017-max-20261224",
+      "updated_at": "2026-12-24T21:58:00+09:00",
+      "target_id": "deepseek-v4-1-flash-1017-max",
+      "target_ja": "DeepSeek V4.1 Flash 1017 max",
+      "target_en": "DeepSeek V4.1 Flash 1017 max",
+      "type": "metadata",
+      "change_ja": "旧モデルの現行提供・API価格を終了扱いとし、過去の評価・公開重みは保持。",
+      "change_en": "Marked previous model's live access and API pricing retired; preserved historical evaluation and open weights.",
+      "reason_ja": "12月14日から公式APIのFlashは1214に置換。旧モデルの現行API価格として流用しない。",
+      "reason_en": "Official Flash API now serves 1214 from December 14; current prices must not be attributed to the previous snapshot."
     }
   ]
 }
